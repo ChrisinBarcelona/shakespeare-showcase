@@ -1448,6 +1448,9 @@ html.light .navlogin:hover{background:#000;color:#fff!important}
 @media(max-width:640px){.wsrow{grid-template-columns:1fr}}
 :where(html.light) .wsform{background:#fff;border-color:#e2e0de}
 :where(html.light) .wsform input[name=name],:where(html.light) .wsform input[name=email]{background:#faf9f8;border-color:#d8d6d3}
+.vacrow{--fg:var(--acd)}
+html.light .vacrow{--fg:var(--acl)}
+html.light .vacrow .vacband{color:#fff}
 </style>
 <style id="light-theme">
 html.light{--ink:#f1eeec;--ink2:#eae6e4;--ink3:#e5e0dc;--line:#e5e0dc;--paper:#9e803f;--muted:#6f6a62;--blood:#ecd5d5;--moss:#4b5e40;--sky:#355e89}
@@ -3031,10 +3034,12 @@ function pVacancies(){
     byPlay[b].reduce((x,p)=>x+p.words,0)-byPlay[a].reduce((x,p)=>x+p.words,0));
   const blocks=plays.map(pl=>{
     const [bg,fg]=playColors(pl);
+    const lum=h=>{const n=parseInt(String(h).replace("#","").slice(0,6),16);if(isNaN(n))return .5;const c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+    const [acd,acl]=lum(bg)>lum(fg)?[bg,fg]:[fg,bg];
     const rows=byPlay[pl].slice().sort((a,b)=>b.words-a.words).map(p=>{
       const info=partInfo(p),c=CH[p.ch]||{};
       const where=info.items.length?info.items.map(i=>esc(i.title)).join(" · "):"";
-      return `<a class="vacrow" href="#character-${p.ch}" style="--fg:${fg}">
+      return `<a class="vacrow" href="#character-${p.ch}" style="--acd:${acd};--acl:${acl}">
         <span class="vactop"><b class="vacname">${esc(p.name)}</b><span class="vacband">${vacBand(p.words)}</span></span>
         <span class="vacmeta">${p.words?p.words+" words":"no lines"}${info.spoken.length?" · "+info.spoken.length+" scene"+(info.spoken.length===1?"":"s"):""}${info.other.length?" · "+info.other.length+" fight/mosaic":""}</span>
         ${where?`<span class="vacwhere">${where}</span>`:""}
@@ -3048,16 +3053,6 @@ function pVacancies(){
   return folioHero(`${open.length} parts open · ${plays.length} play${plays.length===1?"":"s"}`,"Vacancies",
     `<p class="ftag">These are the parts still to be cast. Every one of them is open to audition for.</p>`)+`</section>
   ${castingBlock(true)}
-  <div class="card" style="margin-top:22px">
-    <span class="small">How to audition</span>
-    <p class="body" style="margin:8px 0 0">Email me the part or parts you want to read for and I'll send you the cut we're using, then we'll find a slot to work it together. Sessions run Monday to Friday at Barcelona Code School, and the company rehearses on Saturdays.</p>
-    <p class="body" style="margin:10px 0 0">Reading for more than one is fine, and the small parts are worth asking about: several of them sit in the biggest scenes of the evening.</p>
-    <div class="btns" style="margin-top:12px">
-      <a class="btn primary" href="${auditionMailto()}">Email Chris</a>
-      <a class="btn" href="https://wa.me/34603766507" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn" href="#scenes">See the running order</a>
-    </div>
-  </div>
   <h2 style="margin-top:34px">Open parts <em>by play</em></h2>
   <p class="sub">Largest part first within each play. Word counts are from our cut, not the full text, so they are what you would actually learn.</p>
   <div class="rule" style="margin-top:14px"></div>
