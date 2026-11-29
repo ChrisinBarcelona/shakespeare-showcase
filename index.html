@@ -763,7 +763,7 @@ html .tags input:focus,html .tags input:focus-visible{outline:none!important;box
 .psec{font-size:22px!important;margin:26px 0 0!important}
 .postergrid figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:8px;font-size:14px;font-weight:600}
 .postergrid figcaption .ctag{margin-top:6px;font-size:12px}
-.postergrid.camp{grid-template-columns:repeat(5,minmax(0,1fr))!important}@media(max-width:900px){.postergrid.camp{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.postergrid.camp{grid-template-columns:repeat(5,minmax(0,1fr))!important}@media(max-width:900px){.postergrid.camp{grid-template-columns:repeat(2,minmax(0,1fr))!important}.postergrid.camp figcaption{flex-wrap:wrap}.postergrid.camp figcaption>*{min-width:0}}
 
 /* ---- poster viewer ---- */
 img[data-full]{cursor:zoom-in}
@@ -2266,7 +2266,7 @@ const ORDER=[
  {id:"f3",type:"fight",n:"⚔",play:"Fight",title:"Hamlet vs Laertes",actors:["Julien Paschal","Carlos Toca"],chars:["hamlet","laertes"],mins:2,
   syn:"The poisoned duel. Ophelia's brother and her lover kill each other, in the silence Macbeth leaves behind him: he has just called life a tale signifying nothing, and the duel is the proof of it.",
   beats:"1. A formal salute; the duel starts as sport.\n2. Laertes strikes foul (the poisoned blade).\n3. A scuffle; rapiers are exchanged.\n4. Both are wounded; they kneel, and the light narrows.\n5. The bodies stay where they fall, and the dawn comes up on them."},
- {id:"mnd41",type:"scene",n:"16",play:"Midsummer 4.1",title:"The lovers wake",actors:["Vacant","Kyle Scudder","Sarah Dillamore","Hannah Di Bella"],chars:["oberon","titania","lysander","demetrius","helena","hermia"],mins:4,
+ {id:"mnd41",type:"scene",n:"16",play:"Midsummer 4.1",title:"The lovers wake",actors:["Vacant","Ella Arkeus","Kyle Scudder","Vacant","Sarah Dillamore","Hannah Di Bella"],chars:["oberon","titania","lysander","demetrius","helena","hermia"],mins:4,
   syn:"Dawn over the sleeping lovers. Oberon pities Titania's dotage, takes the boy and undoes what he did to her, and sends Puck to lift the spell off the lovers so the four will wake and take the night for a dream. Titania comes to — 'My Oberon, what visions have I seen!' — and the quarrel is over without either of them explaining it: music is called for, and they dance over the four bodies on the ground. Then Theseus's party finds the lovers and wakes them, with every pairing put right: Demetrius's love for Hermia has 'melted as the snow' and he now loves Helena. Theseus overbears Egeus, and the dazed four are left asking 'Are you sure that we are awake?'",arc:"Midsummer arc: the reconciliation, and the end of the show. Dawn after the dead.",
   ideas:"• Oberon speaks of undoing 'this hateful imperfection of her eyes' and of taking 'this transformèd scalp / From off the head of this Athenian swain'. Neither enchantment is staged. With Bottom gone the swain is Lysander, so Puck lifts off him whatever we put on him in 3.2, and the lines double as the audience being told the four will wake and take the night for a dream.\n• Titania's waking is one line, 'My Oberon, what visions have I seen!' — she does not say what they were, and nobody explains. Titania comes out of the dark with the changeling boy, or something that stands for him, and gives him to Oberon. That one gesture settles the whole quarrel.\n• They face each other across the sleeping lovers in the same stand-off as 2.1, and this time it resolves. Where they danced apart then, they dance together now.\n• The make-up itself has four lines and no more: 'Sound music. Come, my queen, take hands with me, / And rock the ground whereon these sleepers be. / Now thou and I are new in amity.' Everything else is movement.\n• Use the fairy dance material from the opening mosaic, slowed down.\n• 'These sleepers' is literal — the four lovers are still on the ground from the end of 3.2 and do not stir until Theseus arrives.\n• The fairies are gone before the mortals come on. Nobody in Athens sees any of it."},
 ];
@@ -4344,7 +4344,7 @@ function rerender(){if(document.querySelector(".sheetbg.on"))return;if([...docum
   }
   if(!db){clearTimeout(timer);loaded=true;route();return}
   route();
-  const sub=(col,setter)=>db.collection(col).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{if(d.exists)m[d.id]=d.data()});setter(m);if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer)}rerender()},err=>{clearTimeout(timer);loaded=true;toast("Some data couldn't load ("+err.code+")")});
+  const sub=(col,setter)=>db.collection(col).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{if(d.exists)m[d.id]=d.data()});setter(m);if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer)}rerender()},err=>{clearTimeout(timer);loaded=true;toast("Some data couldn't load ("+(err.code||err.message||"network")+")")});
   sub("bookings",m=>bookings=m);sub("cast",m=>{castDocs=m;autoMe()});sub("releases",m=>{releases=m;applyReleases()});sub("content",m=>content=m);sub("attendance",m=>attendance=m);sub("actornotes",m=>actorNotes=m);
 })();
 
