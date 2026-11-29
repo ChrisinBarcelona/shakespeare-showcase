@@ -226,6 +226,8 @@ RANGE_FROM = [('ham34', 'A king of shreds and patches', 'There’s letters seale
 # script, shown in pink with a note icon
 # Stage directions reworded for our staging: (scene, Folger wording, our wording)
 DIRECTIONS = [('ham45', 'Enter Laertes with others.', 'Enter Laertes.')]
+# Our own stage directions, added after the direction given: (scene, after, new direction)
+ADD_DIRECTIONS = [('ham45', 'Enter Laertes.', 'Shouts from off stage.')]
 SUNG = [('mnd22', 'Through the forest have I gone,')]
 SPLITS = [('rom14', 'Tut', 'Come, we burn daylight'), ('rom53', 'In faith, I will', 'How oft when men are at the point of death'),
           ('mnd32', 'I wonder if Titania', 'How now, mad spirit?')]
@@ -373,6 +375,10 @@ for k, (f, a, s, loc, start, end) in WANT.items():
             for it in items:
                 if it.get('d') == old:
                     it['d'] = new
+    for ck, after, new in ADD_DIRECTIONS:
+        if ck == k:
+            j = next(j for j, it in enumerate(items) if it.get('d') == after)
+            items.insert(j + 1, {'d': new})
     for ck, words in CUTS:
         if ck == k:
             hit = [it for it in items if it.get('l') and it['l'][0].replace(',', '').startswith(words)]
