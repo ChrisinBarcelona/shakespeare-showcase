@@ -174,6 +174,12 @@ LINE_CUTS = [
     ('rom53', 'O comfortable friar,', 'O comfortable friar,'),
     ('rom53', 'I hear some noise.', 'I dare no longer stay.'),
     ('rom53', 'Go, get thee hence, for I will not away.', '[He exits.]'),
+    # Hamlet 4.5: Gertrude's guilty aside goes; "Let her come in" leads straight to Ophelia
+    ('ham45', 'Aside. To my sick soul', 'It spills itself in fearing to be spilt.'),
+    # Hamlet 4.5: Ophelia's Valentine song stops on "To be your Valentine" — the second verse goes
+    ('ham45', 'Then up he rose and donned his clothes', 'Never departed more.'),
+    # Hamlet 4.5: "By Gis" ends on "By Cock, they are to blame" — the tumbled-me verse goes
+    ('ham45', 'Quoth she', 'An thou hadst not come to my bed.”'),
 ]
 # Everything from the start of the scene to the speech beginning with these words, stage directions included, is cut
 RANGE_CUTS = [('ham34', 'Polonius hides behind the arras.'), ('cor45', 'I know thee not. Thy name?'), ('shr21', '[, to Hortensio as Litio]'),
