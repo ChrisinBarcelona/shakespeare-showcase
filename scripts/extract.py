@@ -190,6 +190,8 @@ LINE_CUTS = [
     # Hamlet 4.5: the a-down-a and the false steward go; Laertes' "It could not move thus" leads to rosemary
     ('ham45', 'You must sing “ A-down a-down”— and you', 'daughter.'),
     ('ham45', 'This nothing’s more than matter.', 'This nothing’s more than matter.'),
+    # Hamlet 4.5: the herb of grace goes; "here's some for me" runs on to the daisy
+    ('ham45', 'we\nmay call it herb of grace', 'your rue with a difference.'),
 ]
 # Everything from the start of the scene to the speech beginning with these words, stage directions included, is cut
 RANGE_CUTS = [('ham34', 'Polonius hides behind the arras.'), ('cor45', 'I know thee not. Thy name?'), ('shr21', '[, to Hortensio as Litio]'),
