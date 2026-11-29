@@ -175,7 +175,7 @@ LINE_CUTS = [
     ('rom53', 'I hear some noise.', 'I dare no longer stay.'),
     ('rom53', 'Go, get thee hence, for I will not away.', '[He exits.]'),
     # Hamlet 4.5: Gertrude's guilty aside goes; "Let her come in" leads straight to Ophelia
-    ('ham45', 'Aside. To my sick soul', 'It spills itself in fearing to be spilt.'),
+    ('ham45', '[Aside.] To my sick soul', 'It spills itself in fearing to be spilt.'),
     # Hamlet 4.5: Ophelia's Valentine song stops on "To be your Valentine" — the second verse goes
     ('ham45', 'Then up he rose and donned his clothes', 'Never departed more.'),
     # Hamlet 4.5: "By Gis" ends on "By Cock, they are to blame" — the tumbled-me verse goes
@@ -246,7 +246,18 @@ def speech_lines(sp):
             return
         if tag == 'l':
             num(el.get('n'))
-            out.append(norm(''.join(el.itertext())))
+            # a direction inside a verse line ("Keep the door. [Followers exit.] O, thou vile king")
+            # stays in the line but keeps its brackets, so it isn't read out as text
+            parts = [el.text or '']
+            for x in el:
+                if x.tag.replace(NS, '') == 'stage':
+                    t = norm(''.join(x.itertext()))
+                    t = re.sub(r'^\(\s*(.*?)\s*\)$', r'\1', t)
+                    parts.append(' [' + t + '] ')
+                else:
+                    parts.append(''.join(x.itertext()))
+                parts.append(x.tail or '')
+            out.append(norm(''.join(parts)))
             return
         if tag == 'p':  # prose: split at line breaks
             cur = []
