@@ -180,6 +180,13 @@ LINE_CUTS = [
     ('ham45', 'Then up he rose and donned his clothes', 'Never departed more.'),
     # Hamlet 4.5: "By Gis" ends on "By Cock, they are to blame" — the tumbled-me verse goes
     ('ham45', 'Quoth she', 'An thou hadst not come to my bed.”'),
+    # Hamlet 4.5: Laertes doesn't hold his followers at the door — "Where is this king?—"
+    # runs straight into "O, thou vile king, give me my father!"
+    ('ham45', 'Sirs, stand you all without.', 'Sirs, stand you all without.'),
+    ('ham45', 'No, let’s come in!', 'No, let’s come in!'),
+    ('ham45', 'I pray you, give me leave.', 'I pray you, give me leave.'),
+    ('ham45', 'We will, we will.', 'We will, we will.'),
+    ('ham45', 'I thank you. Keep the door.', '[Followers exit.]'),
 ]
 # Everything from the start of the scene to the speech beginning with these words, stage directions included, is cut
 RANGE_CUTS = [('ham34', 'Polonius hides behind the arras.'), ('cor45', 'I know thee not. Thy name?'), ('shr21', '[, to Hortensio as Litio]'),
