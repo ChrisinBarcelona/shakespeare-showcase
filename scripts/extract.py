@@ -187,6 +187,9 @@ LINE_CUTS = [
     ('ham45', 'I pray you, give me leave.', 'I pray you, give me leave.'),
     ('ham45', 'We will, we will.', 'We will, we will.'),
     ('ham45', 'I thank you. Keep the door.', '[Followers exit.]'),
+    # Hamlet 4.5: the a-down-a and the false steward go; Laertes' "It could not move thus" leads to rosemary
+    ('ham45', 'You must sing “ A-down a-down”— and you', 'daughter.'),
+    ('ham45', 'This nothing’s more than matter.', 'This nothing’s more than matter.'),
 ]
 # Everything from the start of the scene to the speech beginning with these words, stage directions included, is cut
 RANGE_CUTS = [('ham34', 'Polonius hides behind the arras.'), ('cor45', 'I know thee not. Thy name?'), ('shr21', '[, to Hortensio as Litio]'),
