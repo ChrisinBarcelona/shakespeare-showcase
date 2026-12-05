@@ -227,13 +227,26 @@ RANGE_FROM = [('ham34', 'A king of shreds and patches', 'There’s letters seale
               ('ham13', 'Yet here, Laertes?', 'The time invests you.'),
               # Romeo 5.3: the watch, the Prince and the Friar's recap are reference only
               ('rom53', 'This is the place, there where the torch doth burn.')]
-# Speeches sung rather than spoken: (id, first words of the speech). Marked "sung" on the
-# script, shown in pink with a note icon
 # Stage directions reworded for our staging: (scene, Folger wording, our wording)
 DIRECTIONS = [('ham45', 'Enter Laertes with others.', 'Enter Laertes.')]
 # Our own stage directions, added after the direction given: (scene, after, new direction)
 ADD_DIRECTIONS = [('ham45', 'Enter Laertes.', 'Shouts from off stage.')]
-SUNG = [('mnd22', 'Through the forest have I gone,')]
+# Speeches sung rather than spoken: (id, first words of any line in the speech[, start, end]).
+# Marked "sung" on the script, shown in pink with a note icon. With start/end, only lines
+# start..end-1 are sung (stored as "sl"); the rest of the speech stays spoken.
+SUNG = [('mnd22', 'Through the forest have I gone,'),
+        # Hamlet 4.5: Ophelia's songs
+        ('ham45', 'How should I your true love know'),
+        ('ham45', 'Say you? Nay, pray you, mark.', 1, 6),
+        ('ham45', 'Pray you, mark.', 1, 3),
+        ('ham45', 'Larded all with sweet flowers;'),
+        ('ham45', 'Pray let’s have no words of this', 2, 7),
+        ('ham45', 'Then up he rose and donned his clothes'),
+        ('ham45', 'Indeed, without an oath', 1, 6),
+        ('ham45', 'Quoth she'),
+        ('ham45', 'They bore him barefaced on the bier', 0, 4),
+        ('ham45', 'There’s a daisy.', 3, 4),
+        ('ham45', 'And will he not come again?', 0, 11)]
 SPLITS = [('rom14', 'Tut', 'Come, we burn daylight'), ('rom53', 'In faith, I will', 'How oft when men are at the point of death'),
           ('mnd32', 'I wonder if Titania', 'How now, mad spirit?')]
 ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
@@ -394,11 +407,13 @@ for k, (f, a, s, loc, start, end) in WANT.items():
             for it in items:
                 if not (it.get('l') and any(it['l'][0].startswith(w) for w in keep)):
                     it['cut'] = True
-    for ck, words in SUNG:
+    for ck, words, *rng in SUNG:
         if ck == k:
-            hit = [it for it in items if it.get('l') and it['l'][0].startswith(words)]
-            assert hit, (k, words)
+            hit = [it for it in items if it.get('l') and any(x.startswith(words) for x in it['l'])]
+            assert len(hit) == 1, (k, words, len(hit))
             hit[0]['sung'] = True
+            if rng:
+                hit[0]['sl'] = list(rng)
     nums = [it['n'] for it in items if it.get('n')]
     out[k] = {
         'play': PLAY[f], 'act': a, 'scene': s, 'title': f'SCENE {ROMAN[s]}.  {loc}',
