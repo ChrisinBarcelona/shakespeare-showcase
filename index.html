@@ -490,14 +490,15 @@ select,input[type=text],input[type=url],input[type=datetime-local],textarea{bord
 .script .speech p{margin-left:20px!important}
 .script .spk{font-size:11.5px!important;letter-spacing:.12em!important}
 .script .spk span{color:var(--acc)!important;font-size:12.5px;letter-spacing:0!important;text-transform:none!important}
-/* sung, not spoken: the speech text in pink, with a note icon by the speaker.
+/* sung, not spoken: the speech text in pink, with a note icon by the speaker. A cut song stays grey like any cut.
    it.sl=[start,end] limits the pink to those lines; the rest of the speech is spoken (p.spoken) */
-.script .speech.sung p:not(.spoken),.script .speech.sung .spk,.script .speech.sung .spk span{color:#f9a8d4!important}
-.script .speech.sung .sd.in{color:#f9a8d4!important;opacity:.72}
+.script .speech.sung:not(.cut) p:not(.spoken),.script .speech.sung:not(.cut) .spk,.script .speech.sung:not(.cut) .spk span{color:#f9a8d4!important}
+.script .speech.sung:not(.cut) .sd.in{color:#f9a8d4!important;opacity:.72}
 .script .spk .sungicon{display:inline-block;vertical-align:-2px;margin-right:6px;color:#f9a8d4}
+.script .speech.sung.cut .spk .sungicon{color:inherit}
 .script .spk .sungicon svg{display:block}
-:where(html.light) .script .speech.sung p:not(.spoken),:where(html.light) .script .speech.sung .spk,:where(html.light) .script .speech.sung .spk span,:where(html.light) .script .spk .sungicon{color:#be185d!important}
-:where(html.light) .script .speech.sung .sd.in{color:#be185d!important;opacity:.72}
+:where(html.light) .script .speech.sung:not(.cut) p:not(.spoken),:where(html.light) .script .speech.sung:not(.cut) .spk,:where(html.light) .script .speech.sung:not(.cut) .spk span,:where(html.light) .script .speech.sung:not(.cut) .spk .sungicon{color:#be185d!important}
+:where(html.light) .script .speech.sung:not(.cut) .sd.in{color:#be185d!important;opacity:.72}
 .script .theirs{opacity:1!important}.script .theirs p{color:#a1a1aa}.script .theirs .spk{color:#a1a1aa!important}.script .speech.cut{opacity:1!important}.script .speech.cut p,.script .speech.cut .spk,.script .speech.cut .spk *{color:#56565c!important}.script .speech.cut .cuttag{border-color:#56565c!important}.script .sd.cut{color:#56565c!important;opacity:1!important}
 .script .sd{color:#a1a1aa!important;font-size:15px}
 /* marketing */
@@ -3951,8 +3952,8 @@ async function scriptPDF(k){
   x.items.forEach(it=>{
     if(it.d){doc.setFont("times","italic");doc.setFontSize(10.5);const ls=doc.splitTextToSize(clean(it.d),W-2*M-40);need(ls.length*13+6);doc.text(ls,M+40,y);y+=ls.length*13+6;return}
     const a=it.s.split(" / ").map(n=>SPEAKER_ACTOR[n]).filter(Boolean);
-    need(30);doc.setFont("times","bold");doc.setFontSize(10.5);if(it.cut)doc.setTextColor(165);if(it.sung)doc.setTextColor(190,24,93);doc.text(clean((it.cut?"[CUT]  ":"")+(it.sung?"[SUNG]  ":"")+it.s+(a.length?"  ("+a.join(", ")+")":"")),M,y);y+=14;
-    it.l.forEach((l,i)=>{const sd=/^\[.*\]$/.test(l);if(it.sung){if(!it.sl||(i>=it.sl[0]&&i<it.sl[1]))doc.setTextColor(190,24,93);else if(it.cut)doc.setTextColor(165);else doc.setTextColor(0)}doc.setFont("times",sd?"italic":"normal");doc.setFontSize(11);const ls=doc.splitTextToSize(clean(l),W-2*M-20);need(ls.length*14);doc.text(ls,M+20,y);y+=ls.length*14});doc.setTextColor(0);y+=8;
+    need(30);doc.setFont("times","bold");doc.setFontSize(10.5);if(it.cut)doc.setTextColor(165);if(it.sung&&!it.cut)doc.setTextColor(190,24,93);doc.text(clean((it.cut?"[CUT]  ":"")+(it.sung?"[SUNG]  ":"")+it.s+(a.length?"  ("+a.join(", ")+")":"")),M,y);y+=14;
+    it.l.forEach((l,i)=>{const sd=/^\[.*\]$/.test(l);if(it.sung){if(!it.cut&&(!it.sl||(i>=it.sl[0]&&i<it.sl[1])))doc.setTextColor(190,24,93);else if(it.cut)doc.setTextColor(165);else doc.setTextColor(0)}doc.setFont("times",sd?"italic":"normal");doc.setFontSize(11);const ls=doc.splitTextToSize(clean(l),W-2*M-20);need(ls.length*14);doc.text(ls,M+20,y);y+=ls.length*14});doc.setTextColor(0);y+=8;
   });
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("times","normal");doc.setFontSize(9);doc.text(`${clean(scriptLabel(k))} · ${i}/${n}`,W-M,H-28,{align:"right"})}
   return doc.output("blob");
