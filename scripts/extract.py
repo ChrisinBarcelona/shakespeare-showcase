@@ -81,7 +81,10 @@ CUTS = [('ham31', 'To be or not to be'),
         ('ham34', 'Come sir to draw toward an end'),
         # Romeo 1.3: Lady Capulet's "A fortnight and odd days" and the Nurse's laughing encore
         ('rom13', 'A fortnight and odd days.'), ('rom13', 'Enough of this. I pray thee hold thy peace.'),
-        ('rom13', 'Yes madam yet I cannot choose but laugh'), ('rom13', 'And stint thou too I pray thee nurse say I.')]
+        ('rom13', 'Yes madam yet I cannot choose but laugh'), ('rom13', 'And stint thou too I pray thee nurse say I.'),
+        # Hamlet 4.5: the pelican exchange and the King's "Why, now you speak" go; "None but his
+        # enemies" runs straight into the noise and Ophelia's return
+        ('ham45', 'Will you know them, then?'), ('ham45', 'To his good friends thus wide'), ('ham45', 'Why, now you speak')]
 # Scenes where everything is cut except the speeches beginning with these words
 KEEP_ONLY = [('rom22', ['Ay me', 'O Romeo, Romeo'])]
 # Speeches where only the end is kept: (id, first words of the speech, text the kept part starts with)
@@ -192,6 +195,17 @@ LINE_CUTS = [
     ('ham45', 'This nothing’s more than matter.', 'This nothing’s more than matter.'),
     # Hamlet 4.5: the herb of grace goes; "here's some for me" runs on to the daisy
     ('ham45', 'we\nmay call it herb of grace', 'your rue with a difference.'),
+    # Hamlet 4.5: the King's catalogue of sorrows loses Hamlet's remove, Polonius' hasty burial
+    # and Laertes' return from France; "Where is my Switzers?" goes
+    ('ham45', 'and he most violent author', 'In hugger-mugger to inter him;'),
+    ('ham45', 'Last, and as much containing as all these,', 'In ear and ear.'),
+    ('ham45', 'Where is my Switzers?', 'Where is my Switzers?'),
+    # Hamlet 4.5: the Messenger is down to "Save yourself, my lord. Laertes, in a riotous head,
+    # o'erbears your officers." The rabble's cry, the noise and the Queen's reply go (see RANGE_FROM)
+    ('ham45', 'The ocean, overpeering of his list,', 'Than young'),
+    ('ham45', 'The rabble call him', '“ Laertes shall be king! Laertes king!”'),
+    # Hamlet 4.5: "There's such divinity doth hedge a king" goes
+    ('ham45', 'There’s such divinity doth hedge a king', 'Acts little of his will.—'),
 ]
 # Everything from the start of the scene to the speech beginning with these words, stage directions included, is cut
 RANGE_CUTS = [('ham34', 'Polonius hides behind the arras.'), ('cor45', 'I know thee not. Thy name?'), ('shr21', '[, to Hortensio as Litio]'),
@@ -201,7 +215,7 @@ RANGE_CUTS = [('ham34', 'Polonius hides behind the arras.'), ('cor45', 'I know t
               ('mnd22', 'He exits.')]
 # Everything from the speech beginning with these words to the end of the scene (or up to and including the
 # speech beginning with the optional third entry) is cut
-RANGE_FROM = [('ham34', 'A king of shreds and patches', 'There’s letters sealed;'), ('shr21', 'Now, Signior Petruchio'),
+RANGE_FROM = [('ham45', 'The rabble call him', 'How cheerfully on the false trail they cry.'), ('ham34', 'A king of shreds and patches', 'There’s letters sealed;'), ('shr21', 'Now, Signior Petruchio'),
               # Macbeth 5.5: the Birnam Wood report and "Ring the alarum bell" are cut; "They exit." stays
               ('mac55', 'Gracious my lord', 'If thou speak’st false,'),
               # Romeo 1.1: everything from "Soft, I will go along." to the end — all the Rosaline
