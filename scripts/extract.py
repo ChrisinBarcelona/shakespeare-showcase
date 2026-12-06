@@ -236,6 +236,9 @@ RANGE_FROM = [('ham45', 'The rabble call him', 'How cheerfully on the false trai
               # Romeo 1.5: the scene ends on "a loathèd enemy" into the Nurse's "Anon, anon" —
               # the rhyme and the call from within go
               ('rom15', 'What’s this? What’s this?', 'One calls within “ Juliet.”'),
+              # Midsummer 2.2: Lysander and Hermia lying down — "Fair love, you faint" to "They sleep." —
+              # goes; the entrance stays, so Puck finds them already asleep
+              ('mnd22', 'Fair love, you faint', 'They sleep.'),
               # Hamlet 1.3: Polonius' precepts and the leave-taking go; he enters and stays silent
               # until "What is 't, Ophelia, he hath said to you?"
               ('ham13', 'Yet here, Laertes?', 'The time invests you.'),
