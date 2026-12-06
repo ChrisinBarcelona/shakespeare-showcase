@@ -97,6 +97,8 @@ LINE_CUTS = [
     # "Out, dog!" stops at "Henceforth be never numbered among men."
     ('mnd32', 'Lay breath so bitter on your bitter foe!', 'Lay breath so bitter on your bitter foe!'),
     ('mnd32', 'O, once tell true!', 'never adder stung.'),
+    # Midsummer 3.2: Demetrius's sleep couplet "Which now in some slight measure… make some stay" goes
+    ('mnd32', 'Which now in some slight measure it will pay,', 'If for his tender here I make some stay.'),
     ('ham34', 'Take thy fortune.', 'To Queen.'),
     ('ham34', 'There’s letters sealed;', 'prating knave.—'),
     ('mac32', 'Naught’s had, all’s spent,', 'Than by destruction dwell in doubtful joy.'),
@@ -254,6 +256,9 @@ RANGE_FROM = [('ham45', 'The rabble call him', 'How cheerfully on the false trai
 DIRECTIONS = [('ham45', 'Enter Laertes with others.', 'Enter Laertes.')]
 # Our own stage directions, added after the direction given: (scene, after, new direction)
 ADD_DIRECTIONS = [('ham45', 'Enter Laertes.', 'Shouts from off stage.')]
+# Our own stage directions inside a speech, after the line given: (scene, line, new direction).
+# The speech is split there and carries on after the direction.
+MID_DIRECTIONS = [('mnd32', 'Here, therefore, for a while I will remain.', 'Oberon casts a sleeping spell on Demetrius.')]
 # Speeches sung rather than spoken: (id, first words of any line in the speech[, start, end]).
 # Marked "sung" on the script, shown in pink with a note icon. With start/end, only lines
 # start..end-1 are sung (stored as "sl"); the rest of the speech stays spoken.
@@ -420,6 +425,13 @@ for k, (f, a, s, loc, start, end) in WANT.items():
         if ck == k:
             j = next(j for j, it in enumerate(items) if it.get('d') == after)
             items.insert(j + 1, {'d': new})
+    for ck, line, new in MID_DIRECTIONS:
+        if ck == k:
+            j = next(j for j, it in enumerate(items) if it.get('l') and line in it['l'])
+            it = items[j]
+            x = it['l'].index(line) + 1
+            items[j:j + 1] = [dict(it, l=it['l'][:x]), {'d': new}] + (
+                [dict(it, l=it['l'][x:], n=None)] if it['l'][x:] else [])
     for ck, words in CUTS:
         if ck == k:
             hit = [it for it in items if it.get('l') and it['l'][0].replace(',', '').startswith(words)]
