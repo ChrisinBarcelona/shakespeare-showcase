@@ -77,6 +77,8 @@ CUTS = [('ham31', 'To be or not to be'),
         # Midsummer 3.2: the Titania/Bottom report and "Then fate o'errules" are cut. Oberon's
         # opening speech is split instead of cut whole, so his greeting to Puck is kept (see SPLITS)
         ('mnd32', 'My mistress with a monster'), ('mnd32', 'Then fate o’errules'),
+        # Midsummer 3.2: Hermia's "Now I but chide" and Demetrius's "So should the murdered look" go
+        ('mnd32', 'Now I but chide'), ('mnd32', 'So should the murdered look'),
         # Hamlet 3.4: the exit couplet goes; the scene now ends on the Queen's "No more!"
         ('ham34', 'Come sir to draw toward an end'),
         # Romeo 1.3: Lady Capulet's "A fortnight and odd days" and the Nurse's laughing encore
@@ -91,6 +93,10 @@ KEEP_ONLY = [('rom22', ['Ay me', 'O Romeo, Romeo'])]
 # Line-level cuts inside a speech: (scene, first words cut, last words cut). The cut lines stay
 # visible, marked Cut, and the rest of the speech carries on.
 LINE_CUTS = [
+    # Midsummer 3.2: Demetrius keeps only "O, why rebuke you him that loves you so?"; Hermia's
+    # "Out, dog!" stops at "Of maiden's patience."
+    ('mnd32', 'Lay breath so bitter on your bitter foe!', 'Lay breath so bitter on your bitter foe!'),
+    ('mnd32', 'Hast thou slain him, then?', 'never adder stung.'),
     ('ham34', 'Take thy fortune.', 'To Queen.'),
     ('ham34', 'There’s letters sealed;', 'prating knave.—'),
     ('mac32', 'Naught’s had, all’s spent,', 'Than by destruction dwell in doubtful joy.'),
