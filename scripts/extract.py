@@ -94,9 +94,9 @@ KEEP_ONLY = [('rom22', ['Ay me', 'O Romeo, Romeo'])]
 # visible, marked Cut, and the rest of the speech carries on.
 LINE_CUTS = [
     # Midsummer 3.2: Demetrius keeps only "O, why rebuke you him that loves you so?"; Hermia's
-    # "Out, dog!" stops at "Of maiden's patience."
+    # "Out, dog!" stops at "Henceforth be never numbered among men."
     ('mnd32', 'Lay breath so bitter on your bitter foe!', 'Lay breath so bitter on your bitter foe!'),
-    ('mnd32', 'Hast thou slain him, then?', 'never adder stung.'),
+    ('mnd32', 'O, once tell true!', 'never adder stung.'),
     ('ham34', 'Take thy fortune.', 'To Queen.'),
     ('ham34', 'There’s letters sealed;', 'prating knave.—'),
     ('mac32', 'Naught’s had, all’s spent,', 'Than by destruction dwell in doubtful joy.'),
