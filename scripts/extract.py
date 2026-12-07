@@ -101,6 +101,9 @@ LINE_CUTS = [
     ('mnd32', 'Which now in some slight measure it will pay,', 'If for his tender here I make some stay.'),
     ('ham34', 'Take thy fortune.', 'To Queen.'),
     ('ham34', 'There’s letters sealed;', 'prating knave.—'),
+    # Macbeth 1.3: the Weird Sisters' charm keeps only "Thrice to thine…" (said three times, see REPEATS)
+    ('mac13', 'The Weïrd Sisters, hand in hand,', 'Thus do go about, about,'),
+    ('mac13', 'Peace, the charm’s wound up.', 'Peace, the charm’s wound up.'),
     ('mac32', 'Naught’s had, all’s spent,', 'Than by destruction dwell in doubtful joy.'),
     ('r312', 'Set down, set down your honorable load,', '[They set down the bier.]'),
     ('r312', 'Lo, in these windows that let forth thy life', 'I pour the helpless balm of my poor eyes.'),
@@ -275,6 +278,8 @@ SUNG = [('mnd22', 'Through the forest have I gone,'),
         ('ham45', 'They bore him barefaced on the bier', 0, 4),
         ('ham45', 'There’s a daisy.', 3, 4),
         ('ham45', 'And will he not come again?', 0, 11)]
+# Lines said more than once in our version: (scene, first line of the speech, times)
+REPEATS = [('mac13', 'Thrice to thine and thrice to mine', 3)]
 SPLITS = [('rom14', 'Tut', 'Come, we burn daylight'), ('rom53', 'In faith, I will', 'How oft when men are at the point of death'),
           ('mnd32', 'I wonder if Titania', 'How now, mad spirit?')]
 ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
@@ -397,6 +402,10 @@ for k, (f, a, s, loc, start, end) in WANT.items():
             if tail:
                 parts.append({'s': it['s'], 'l': tail.split('\n'), 'n': None})
             items[j:j + 1] = parts
+    for ck, words, times in REPEATS:
+        if ck == k:
+            it = next(it for it in items if it.get('l') and it['l'][0] == words and not it.get('cut'))
+            it['l'] = it['l'] * times
     for ck, last in RANGE_CUTS:
         if ck == k:
             for it in items:
@@ -434,7 +443,7 @@ for k, (f, a, s, loc, start, end) in WANT.items():
                 [dict(it, l=it['l'][x:], n=None)] if it['l'][x:] else [])
     for ck, words in CUTS:
         if ck == k:
-            hit = [it for it in items if it.get('l') and it['l'][0].replace(',', '').startswith(words)]
+            hit = [it for it in items if it.get('l') and it['l'][0].replace(',', '').startswith(words.replace(',', ''))]
             assert hit, (k, words)
             hit[0]['cut'] = True
     for ck, keep in KEEP_ONLY:
