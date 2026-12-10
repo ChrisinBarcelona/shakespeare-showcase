@@ -20,8 +20,7 @@ Themes by play: Love = Midsummer, Shrew, As You Like It · Power = Macbeth, Rich
 | Path | Contents |
 |---|---|
 | `index.html` | The site: a single file with no build step. |
-| `posters/jpg/` | All posters at full size, Instagram 1080×1350 and TikTok/Stories 1080×1920: the company poster, the four theme posters, the seven play posters, plus the ticket. |
-| `posters/thumb/` | Small versions used on the site's Marketing page. |
+| `posters/social/` | Everything for the run at The BCN Studio: the 8-piece Instagram set (posts 1080×1350, stories 1080×1920), the ticket, the share image and the casting workshop posters; `thumb/` holds the small versions. Built by `posters/source/social.py` and `gen.py`. |
 | `posters/source/` | The poster generator (`gen.py`) and renderer (`shoot.js`, Playwright). Same emblems and colours as before; type and layout match the website (Inter Tight / Inter, left-aligned two-tone titles, colour tags). Run: `python3 gen.py <fonts dir> build && node shoot.js build`. Fonts: Inter and Inter Tight from @fontsource. |
 | `supabase/setup.sql` | Database tables, access rules and activity log (the director code is set privately). |
 | `scripts/scenes.json` | Text of every scene used, from **The Folger Shakespeare** (Folger Shakespeare Library, ed. Mowat & Werstine, CC BY-NC), our text of record. Each scene carries its Folger line range and a link to the scene on folger.edu. |

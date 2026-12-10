@@ -13,14 +13,14 @@
 <meta property="og:title" content="The Passion of Shakespeare">
 <meta property="og:description" content="Love, hate, madness, rage, joy, lust and envy: every feeling Shakespeare ever wrote, in one night. A CHRIS KELLY PRODUCTION. Opens Saturday 24 April 2027 at The BCN Studio, Barcelona.">
 <meta property="og:url" content="https://shakespeareshow.actor/">
-<meta property="og:image" content="https://shakespeareshow.actor/posters/share.jpg">
+<meta property="og:image" content="https://shakespeareshow.actor/posters/social/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Passion of Shakespeare: emblems over the company in silhouette on a red sky">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Passion of Shakespeare">
 <meta name="twitter:description" content="Every feeling Shakespeare ever wrote, in one night. Opens Saturday 24 April 2027 at The BCN Studio, Barcelona.">
-<meta name="twitter:image" content="https://shakespeareshow.actor/posters/share.jpg">
+<meta name="twitter:image" content="https://shakespeareshow.actor/posters/social/share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D8432A'/%3E%3Cpath d='M14 46V24l9 9 9-15 9 15 9-9v22Z' fill='%23111'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2382,8 +2382,8 @@ function crewStatus(c){const d=castDocs[c.key]||{};return d[c.field||"status"]==
 const SOCIAL_SET=[["passion", "The Passion of Shakespeare", "Love, hate, madness, rage, joy, lust and envy. Every feeling Shakespeare ever wrote, in one night.\n\n🎭 The Passion of Shakespeare: scenes from eight plays, in English\n📍 @thebcnstudio, Poble-sec\n📅 Weekends from Saturday 24 April 2027 · 20:00\n🎟️ €15 online · €17 at the door · link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"], ["richard", "Richard III", "He killed her husband. Now he wants her in his bed.\n\nRichard III is one of the eight plays in The Passion of Shakespeare.\n📍 @thebcnstudio · Weekends from 24 April 2027 · 20:00\n🎟️ Link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"], ["midsummer", "A Midsummer Night's Dream", "Four lovers, one forest, and the fairies who toy with them.\n\nA Midsummer Night's Dream is one of the eight plays in The Passion of Shakespeare.\n📍 @thebcnstudio · Weekends from 24 April 2027 · 20:00\n🎟️ Link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"], ["coriolanus", "Coriolanus", "A war hero who can’t stand the people he saved.\n\nCoriolanus is one of the eight plays in The Passion of Shakespeare.\n📍 @thebcnstudio · Weekends from 24 April 2027 · 20:00\n🎟️ Link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"], ["shrew", "The Taming of the Shrew", "Kate and Petruchio: a duel of wits at full speed.\n\nThe Taming of the Shrew is one of the eight plays in The Passion of Shakespeare.\n📍 @thebcnstudio · Weekends from 24 April 2027 · 20:00\n🎟️ Link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"], ["ayli", "As You Like It", "Exiles and lovers, lost in the Forest of Arden.\n\nAs You Like It is one of the eight plays in The Passion of Shakespeare.\n📍 @thebcnstudio · Weekends from 24 April 2027 · 20:00\n🎟️ Link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"], ["hamlet", "Hamlet", "A prince, a ghost, and a murder to avenge.\n\nHamlet is one of the eight plays in The Passion of Shakespeare.\n📍 @thebcnstudio · Weekends from 24 April 2027 · 20:00\n🎟️ Link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"], ["macbeth", "Macbeth", "Three witches, one prophecy, a crown soaked in blood.\n\nMacbeth is one of the eight plays in The Passion of Shakespeare.\n📍 @thebcnstudio · Weekends from 24 April 2027 · 20:00\n🎟️ Link in bio\n\n#ThePassionOfShakespeare #Shakespeare #BarcelonaTheatre #EnglishTheatreBarcelona #TheatreBarcelona"]];
 const IG_BIO="Every feeling Shakespeare ever wrote, in one night. ❤️‍🔥\n8 plays · in English · @thebcnstudio\nWeekends from 24 Apr 2027 · 20:00 🎟️👇";
 const POSTER_KEYS=[];
-const IMG_FULL=Object.fromEntries([...POSTER_KEYS.flatMap(k=>[k+"-ig",k+"-story"]),"ticket"].map(n=>[n,"posters/jpg/"+n+".jpg"]));
-const IMG=Object.fromEntries(Object.keys(IMG_FULL).map(n=>[n,"posters/thumb/"+n+".jpg"]));
+const IMG_FULL={ticket:"posters/social/ticket.jpg"};
+const IMG={ticket:"posters/social/thumb/ticket.jpg"};
 const THEMES=[["love","Love","#7fe0a0",["Midsummer","Shrew","As You Like It"]],["power","Power","#c9a6ff",["Macbeth","Richard III"]],["madness","Madness","#8cbcff",["Hamlet","Lady Macbeth"]],["hate","Hate","#ffab6e",["Coriolanus","Richard III"]]];
 const THEME_OF={macbeth:"power",hamlet:"madness",midsummer:"love",shrew:"love",richard:"power",coriolanus:"hate",ayli:"love"};
 const POSTERS=[["company","The Passion of Shakespeare"],["macbeth","Macbeth"],["hamlet","Hamlet"],["midsummer","A Midsummer Night's Dream"],["shrew","The Taming of the Shrew"],["richard","Richard III"],["coriolanus","Coriolanus"],["ayli","As You Like It"]];
@@ -2656,7 +2656,7 @@ function castingBlock(compact){
   if(new Date()>new Date("2026-12-19T12:00:00+01:00"))return "";
   const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Centre Cultural Albareda, Carrer d'Albareda 22-24, Barcelona");
   return `<section class="flyer castws" aria-labelledby="castwsh">
-    <a class="flyerimg" href="posters/jpg/casting-ig.jpg"><img src="posters/jpg/casting-ig.jpg" alt="Open Casting Workshop poster: Saturday 19 December, 9:30 to 12:00, Centre Cultural Albareda" loading="lazy"></a>
+    <a class="flyerimg" href="posters/social/casting-post.jpg"><img src="posters/social/casting-post.jpg" alt="Open Casting Workshop poster: Saturday 19 December, 9:30 to 12:00, Centre Cultural Albareda" loading="lazy"></a>
     <div class="flyerinfo">
       <div class="kicker">Open casting workshop</div>
       <h2 id="castwsh" style="margin:4px 0 10px">Come and <em>play</em></h2>
