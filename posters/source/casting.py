@@ -68,7 +68,7 @@ def casting(W, H):
     s.append(f'<text x="{M-s2*.04:.0f}" y="{y:.0f}" font-family="Tight" font-weight="600" font-size="{s2:.0f}" letter-spacing="{-s2*.045:.1f}" fill="{GREY}">for Selected Works of Shakespeare</text>')
     ins = round(28 * k) if tall else 25
     y += ins * 1.9
-    s.append(f'<text x="{M}" y="{y:.0f}" font-family="Inter" font-weight="500" font-size="{ins}" fill="{WHITE}" fill-opacity=".85">An English-language theatre piece · 8-show run · April 2027</text>')
+    s.append(f'<text x="{M}" y="{y:.0f}" font-family="Inter" font-weight="500" font-size="{ins}" fill="{WHITE}" fill-opacity=".85">An English-language theatre piece · weekend run · April–May 2027 · The BCN Studio</text>')
     # when and where
     ds = round(34 * k) if tall else 30
     y += ds * 1.75

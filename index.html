@@ -2362,6 +2362,8 @@ const SHOWS_TBC=["2027-05-15","2027-05-16"];
 const SHOWS_CONF=SHOWS.filter(d=>!SHOWS_TBC.includes(d));
 const VENUE_TBA={name:"The BCN Studio",note:"The BCN Studio · C/ d'Elkano 26, 1A · Poble-sec, Barcelona",web:"https://www.thebcnstudio.com"};
 const TICKETS={online:"€15",door:"€17",run:"About 90 minutes, with a 10-minute interval"};
+const HOUSE={seats:50,layout:"41 seats on risers plus a row of 9 at stage level",alt:"Up to 60 with 10 more seats in the stage-right wing",lang:"English",warn:"Strobe lighting"};
+const BCN={who:"Annie O'Callaghan, Artistic Director",annie:"annie@thebcnstudio.com",rebeca:"coordinator@thebcnstudio.com",mike:"mike@thebcnstudio.com",ig:"@thebcnstudio",plan:"https://docs.google.com/spreadsheets/d/1AjZQiMMAKYgC5U54hYTIqPYyoNjoJho5CUephfwan9c/edit"};
 const CALL=[["18:00","Arrive"],["18:30","Warm-up"],["19:30","Doors"],["20:00","Curtain"],["21:30","End"]];
 const CREW=[
  {key:"chris-kelly",name:"Chris Kelly",role:"Director",fixed:true,link:"https://arttmanagement.com/portfolio/christopher-kelly/",linkLabel:"Art-T Management ↗",link2:"https://www.imdb.com/name/nm5854428/",link2Label:"IMDb ↗"},
@@ -2607,10 +2609,10 @@ function pHome(){
       <div class="kicker">The essentials</div>
       <dl class="facts">
         <div><dt>Shows</dt><dd><b>Opening night: Saturday 24 April</b>, the Sant Jordi weekend. Then every Saturday &amp; Sunday to 9 May · ${SHOWS_CONF.length} performances<br><span class="meta"><span class="tbc">TBC</span> plus 15 &amp; 16 May if the venue confirms a fourth weekend</span><br><span class="meta">${VENUE_TBA.note}</span></dd></div>
-        <div><dt>Tickets</dt><dd><b>${TICKETS.online}</b> online · <b>${TICKETS.door}</b> at the door<br><span class="meta">${TICKETS.run}</span></dd></div>
+        <div><dt>Tickets</dt><dd><b>${TICKETS.online}</b> online · <b>${TICKETS.door}</b> at the door · ${HOUSE.seats} seats a night<br><span class="meta">${TICKETS.run} · in English · contains strobe lighting</span></dd></div>
         <div><dt>Show day</dt><dd>${CALL.map(([t,l])=>`<b>${t}</b> ${l}`).join(" · ")}</dd></div>
         <div><dt>Tech</dt><dd>${TECH.label} · rehearsals at the venue</dd></div>
-        <div><dt>First call</dt><dd><b>Tuesday 10 November, 13:30</b> · full read-through &amp; first dramaturgy session<br><span class="meta">${VENUES.bcs.name}, ${VENUES.bcs.addr}</span></dd></div>
+        ${new Date(FIRST.date+"T15:30")<new Date()?"":`<div><dt>First call</dt><dd><b>Tuesday 10 November, 13:30</b> · full read-through &amp; first dramaturgy session<br><span class="meta">${VENUES.bcs.name}, ${VENUES.bcs.addr}</span></dd></div>`}
         <div><dt>Saturday rehearsals <span class="tbc">TBC</span></dt><dd>09:00–11:30 · every Saturday, 7 Nov – 17 Apr<br><span class="meta">${VENUES.albareda.name}, ${VENUES.albareda.addr}</span></dd></div>
         <div><dt>Dramaturgy sessions</dt><dd>Mon–Fri, 15:30–19:30 (2-hour slots, book with your scene partners)<br><span class="meta">${VENUES.bcs.name}, ${VENUES.bcs.addr}</span></dd></div>
       </dl>
@@ -3276,6 +3278,7 @@ function pShows(){
   <div class="callrow">${CALL.map(([t,l])=>`<div><b>${t}</b><span>${l}</span></div>`).join("")}</div>
   <div class="card venue"><div><span class="small">Venue</span><h3>${VENUE_TBA.name}</h3><div class="meta">C/ d'Elkano 26, 1A, Poble-sec, Barcelona. ${TICKETS.online} online · ${TICKETS.door} at the door · ${TICKETS.run}. Ticket link coming soon.</div></div><a class="btn sm" href="${VENUE_TBA.web}" target="_blank" rel="noopener">The BCN Studio ↗</a></div>
   ${mapEmbed(VENUES.bcnstudio)}
+  <div class="card"><span class="small">The room</span><h3>${HOUSE.seats} seats a night</h3><div class="meta">${HOUSE.layout}. ${HOUSE.alt}. Performed in English, about 90 minutes with a 10-minute interval. Contains strobe lighting.</div></div>
   <div class="card tech"><span class="small">Rehearsals at the venue</span><h3>${TECH.label}</h3><div class="meta">Thursday and Friday before opening night, at The BCN Studio.</div></div>
   <div class="share slim" role="note"><div class="shicon" aria-hidden="true">★</div><p><b>Share the show!</b> Post, tag away and take photos at the event. Just don't take photos of people without their consent, and make sure your photos are awesome!</p></div>
   <p class="tbcline"><span class="tbc">TBC</span> Week 4 (15 &amp; 16 May) is still to be confirmed by the venue</p>
@@ -3390,7 +3393,7 @@ function pPitch(){
   <h2>Why it will <em>sell</em></h2>
   <p class="clede">A split puts your best weekend slots on the line, so here’s where the first audience comes from.</p>
   <div class="aud"><div><b>${CAST.length}</b><span>actors, each with their own friends, colleagues and followers</span></div><div><b>×&nbsp;10</b><span>guests each across the run</span></div><div><b>${CAST.length*10}</b><span>tickets before any advertising</span></div><div><b>${SHOWS.length}</b><span>performances to spread them over</span></div></div>
-  <p class="meta" style="margin-top:10px">Ticket price and house size we’ll set with you, and we’ll plan sales to fill your house.</p>
+  <p class="meta" style="margin-top:10px">At The BCN Studio: ${TICKETS.online} online, ${TICKETS.door} at the door, ${HOUSE.seats} seats a night. We plan sales to fill the house.</p>
   <ul class="docl">
     ${li("A date the city already celebrates","23 April is Shakespeare’s birthday, Sant Jordi and World Book Day. Opening night, the next evening, comes with its own headline.")}
     ${li("An audience that’s waiting","Barcelona has a large English-speaking community and very little Shakespeare performed in English.")}
@@ -3515,7 +3518,7 @@ function pPitchCA(){
   <h2>Per què <em>vendrà</em></h2>
   <p class="clede">Un repartiment de taquilla compromet les vostres millors dates de cap de setmana, així que us expliquem d’on surt el primer públic.</p>
   <div class="aud"><div><b>${CAST.length}</b><span>intèrprets, cadascun amb els seus amics, companys i seguidors</span></div><div><b>×&nbsp;10</b><span>convidats cadascun durant la temporada</span></div><div><b>${CAST.length*10}</b><span>entrades abans de cap publicitat</span></div><div><b>${SHOWS.length}</b><span>funcions per repartir-les</span></div></div>
-  <p class="meta" style="margin-top:10px">El preu de l’entrada i l’aforament els fixarem amb vosaltres, i planificarem la venda per omplir la sala.</p>
+  <p class="meta" style="margin-top:10px">A The BCN Studio: ${TICKETS.online} en línia, ${TICKETS.door} a taquilla, ${HOUSE.seats} localitats per funció. Planifiquem la venda per omplir la sala.</p>
   <ul class="docl">
     ${li("Una data que la ciutat ja celebra","El 23 d’abril és l’aniversari de Shakespeare, Sant Jordi i el Dia Mundial del Llibre. L’estrena, l’endemà, ja porta el titular incorporat.")}
     ${li("Un públic que espera","Barcelona té una gran comunitat de parla anglesa i molt poc Shakespeare representat en anglès.")}
@@ -3664,7 +3667,7 @@ const OUT_STATUSES=["To send","Sent","Followed up","Replied","Meeting","Yes","No
 const OUT_VENUES=[
  {k:"gaudi",n:"Teatre Gaudí",w:1,who:"Your own contact from The Dinner Party first",em:"info@teatregaudi.com",ph:"93 603 51 61",how:"Email",cap:"Two rooms",note:"You directed The Dinner Party here, so lead with that. Their website wasn't loading on 2 Nov 2026; the email is from the Barcelona city guide.",op:"I directed The Dinner Party at the Gaudí and would love to bring my next production to you."},
  {k:"casa-montjuic",n:"Casa Montjuïc",w:1,who:"Eduardo Roehrich (hires)",em:"eduardo@casamontjuic.com",ph:"+34 667 99 21 42",how:"Email",cap:"130, black box",note:"Poble-sec. Rents flexibly for cultural events. Good size for 18 actors."},
- {k:"bcn-studio",n:"BCN Studio",w:1,who:"Your usual contact",em:"",ph:"",how:"Email or in person",cap:"",note:"Your usual spot (a bit small, bookable). Programmes in Catalan, Spanish and English. Add the email you use."},
+ {k:"bcn-studio",n:"The BCN Studio",w:1,booked:true,who:"Annie O'Callaghan (Artistic Director)",em:"annie@thebcnstudio.com",ph:"",how:"Reply all: Rebeca (coordinator@thebcnstudio.com, ticketing & event page) is copied. Invoicing: Mike (mike@thebcnstudio.com)",cap:"50 on sale: 41 on risers + 9 at stage level (60 with the stage-right wing)",note:"BOOKED. C/ d'Elkano 26, 1A, Poble-sec. Production plan 27-008_2027 (\"The Passion of Shakespeare\"). Sat & Sun 24 Apr – 9 May, 15–16 May pending. Rehearsals Thu 22 & Fri 23 Apr, 10:00–13:00. €15 online / €17 door (10% IVA incl.). Box office 60/40 in our favour, Studio minimum €195 per show; you asked for 50/50 with their tech crew (10 Dec). Light design/program €100 cash at first tech, or bring our own technician. Cancelling a show less than 30 days out costs the €195 minimum; the Studio can cancel the day before if fewer than 10 tickets are sold.",next:"Agree the split in writing, confirm 15–16 May, send Rebeca the event-page materials via their form"},
  {k:"raval",n:"Teatre del Raval",w:1,who:"Pep Tosar & Evelyn Arévalo (artistic directors)",em:"contacte@teatreraval.com",ph:"93 443 39 99",how:"Email",cap:"Main hall + Espai Damià Huguet (50)",note:"Use contacte@teatreraval.com (the new teatreraval.com site). Don't use the old teatredelraval.com addresses: on 2 Nov 2026 that domain redirected to an unrelated spam site. Reopened May 2026 under new directors; mostly their own work plus like-minded companies."},
  {k:"ars",n:"Sala Ars Teatre",w:1,who:"Contact form",em:"",ph:"93 653 95 66",how:"Form: salaarsteatre.com/contactans (office Mon–Fri 9–14)",url:"https://www.salaarsteatre.com/contactans/",cap:"",note:"No public email. Mostly comedy."},
  {k:"llantiol",n:"El Llantiol",w:1,who:"Phone",em:"",ph:"93 329 90 09",how:"Phone",cap:"Small café-theatre",note:"Raval cabaret/café-theatre; may be too small for 18. Website wasn't loading on 2 Nov 2026."},
@@ -3689,15 +3692,15 @@ const oDayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMon
 const oToday=()=>oDayKey(new Date());
 const oAddDays=(k,n)=>{const [y,m,d]=k.split("-").map(Number);return oDayKey(new Date(y,m-1,d+n))};
 const oFmtDay=k=>{if(!k)return"";const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
-function venueList(){const base=OUT_VENUES.map(v=>({...v,...(outreach[v.k]||{}),k:v.k,custom:false}));
+function venueList(){const base=OUT_VENUES.map(v=>({...v,...(outreach[v.k]||{}),...(v.booked?{st:"Yes",note:v.note,next:v.next,who:v.who,em:v.em,how:v.how,cap:v.cap,n:v.n}:{}),k:v.k,custom:false}));
   const extra=Object.entries(outreach).filter(([k,d])=>d&&d.custom&&!OUT_VENUES.some(v=>v.k===k)).map(([k,d])=>({w:2,...d,k,custom:true}));
   return base.concat(extra).map(v=>{const st=v.st||"To send";const last=v.fu||v.sent||"";const due=(st==="Sent"||st==="Followed up")&&last?oAddDays(last,7):"";return {...v,st,due,overdue:!!due&&due<=oToday()}})}
-function pitchMail(v){const sub="Selected Works of Shakespeare: a venue for April 2027 (opening on Shakespeare's birthday)";
+function pitchMail(v){const sub="Selected Works of Shakespeare: a home for the next run";
   const hi=v.who&&/\(|&/.test(v.who)?v.who.split(/\s*\(/)[0].split(/\s*&\s*/)[0].split(" ")[0]:"";
-  const body=`Dear ${hi||"team at "+v.n},\n\n${v.op?v.op+"\n\n":""}I'm Chris Kelly, an Irish director and classically trained actor based in Barcelona. I'm looking for a theatre for Selected Works of Shakespeare: an English-language evening of scenes from eight of Shakespeare's plays, opening on Friday 23 April 2027 (Shakespeare's birthday and Sant Jordi), then Thursdays to Saturdays until 15 May.\n\nIt's an ensemble of 18 professional actors, about 124 minutes, with light sets built for a fast get-in. We're open to a straight hire or a box-office split, and happy to talk about a shorter run. Contracts and invoicing are directly with me, and insurance is through Arms and Legs S.L.\n\nThe full pitch, with dates, the company, technical needs and why it will sell, is here: https://shakespeareshow.actor/pitch\n\nWould you have availability around those dates? I'd love to come by and talk.\n\nBest wishes,\nChris Kelly\nchris@chriskelly.it · +34 603 766 507`;
+  const body=`Dear ${hi||"team at "+v.n},\n\n${v.op?v.op+"\n\n":""}I'm Chris Kelly, an Irish director and classically trained actor based in Barcelona. Selected Works of Shakespeare, an English-language evening of scenes from eight of Shakespeare's plays, opens at The BCN Studio on Saturday 24 April 2027, the Sant Jordi weekend, and plays weekends into May. I'm now looking for a theatre for the next run.\n\nIt's an ensemble of 18 professional actors, about 124 minutes, with light sets built for a fast get-in. We're open to a straight hire or a box-office split, and happy to talk about a shorter run. Contracts and invoicing are directly with me, and insurance is through Arms and Legs S.L.\n\nThe full pitch, with dates, the company, technical needs and why it will sell, is here: https://shakespeareshow.actor/pitch\n\nWould you be open to a run in a future season? I'd love to come by and talk.\n\nBest wishes,\nChris Kelly\nchris@chriskelly.it · +34 603 766 507`;
   return `mailto:${v.em}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}
-function followMail(v){const sub="Re: Selected Works of Shakespeare: April 2027";
-  const body=`Hi${v.who&&/\(/.test(v.who)?" "+v.who.split(" ")[0]:""},\n\nJust following up on my note about an April 2027 run of Selected Works of Shakespeare, opening on Shakespeare's birthday. The pitch is here: https://shakespeareshow.actor/pitch\n\nHappy to adapt the dates or the length of the run to what works for you. Could we have a quick call this week?\n\nBest wishes,\nChris Kelly\n+34 603 766 507`;
+function followMail(v){const sub="Re: Selected Works of Shakespeare: the next run";
+  const body=`Hi${v.who&&/\(/.test(v.who)?" "+v.who.split(" ")[0]:""},\n\nJust following up on my note about Selected Works of Shakespeare, which opens at The BCN Studio on 24 April 2027. The pitch is here: https://shakespeareshow.actor/pitch\n\nHappy to adapt the dates or the length of the run to what works for you. Could we have a quick call this week?\n\nBest wishes,\nChris Kelly\n+34 603 766 507`;
   return `mailto:${v.em}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}
 function vCard(v){
   const stCls=v.st.toLowerCase().replace(/\s+/g,"-");
@@ -3728,6 +3731,7 @@ function pVenues(){
   const L=venueList(),cnt=s=>L.filter(v=>v.st===s).length,dueL=L.filter(v=>v.overdue);
   const tile=(n,l,cls)=>`<div class="${cls||""}"><b>${n}</b><span>${l}</span></div>`;
   return folioHero("Director only · not shown to venues","Venues",`<p class="ftag">Every theatre we're pitching: who to contact, where it's at, and when to follow up. Only you can see this page.</p>`)+`</section>
+  <div class="card venue" style="margin-top:18px"><div><span class="small">Booked · 10 Dec 2026</span><h3>The BCN Studio</h3><div class="meta">Weekends from Saturday 24 April 2027 (15–16 May pending). Annie O'Callaghan · <a href="mailto:annie@thebcnstudio.com">annie@thebcnstudio.com</a>. Anything else on this page is for future seasons.</div></div><a class="btn sm" href="${BCN.plan}" target="_blank" rel="noopener">Production plan ↗</a></div>
   <div class="aud vstats">${tile(cnt("To send"),"to send")}${tile(cnt("Sent")+cnt("Followed up"),"waiting for a reply")}${tile(cnt("Replied")+cnt("Meeting"),"talking")}${tile(cnt("Yes"),"yes","vyes")}${tile(dueL.length,"follow-ups due",dueL.length?"vdueT":"")}</div>
   <p class="meta" style="margin-top:10px">Link in every email: <b>shakespeareshow.actor/pitch</b>. "Email the pitch" opens your mail app with the email written; check it, then send and tap "Mark sent today". A follow-up comes due 7 days later.</p>
   ${dueL.length?`<h2>Follow up <em>now</em></h2><div class="vgrid">${dueL.map(vCard).join("")}</div>`:""}
@@ -3763,9 +3767,23 @@ function wireVenues(v){
   const a=$("vaddbtn");if(a)a.onclick=()=>editVenue("");
 }
 /* ---------- To do (director only) ---------- */
-const TD_SECS=["This week","Casting workshop","Offers & sign-off","Social media","Soundtrack","Production"];
+const TD_SECS=["The BCN Studio","This week","Casting workshop","Offers & sign-off","Social media","Soundtrack","Production"];
 const TD_GOAL="2026-12-31";
 const TD_SEED=[
+ ["bcn-green","The BCN Studio","Green light on the Production Plan, by reply-all email (booking is confirmed once both sides approve)","2026-12-10"],
+ ["bcn-split","The BCN Studio","Agree the split in writing: the plan says 60/40 in our favour with a €195 minimum per show; you asked for 50/50 with their tech crew","2026-12-18"],
+ ["bcn-wk4","The BCN Studio","Confirm the fourth weekend (Sat 15 & Sun 16 May) with Annie, then take the TBC off the site","2026-12-18"],
+ ["bcn-iva","The BCN Studio","Booking tab: fill in your IVA status (performances are usually 10%; check with your gestor) and the show's Instagram","2026-12-18"],
+ ["bcn-call","The BCN Studio","Opening-night call time: the rehearsal tab says 17:00 on 24 April, the booking tab 18:00. Settle it with Annie","2026-12-18"],
+ ["bcn-title","The BCN Studio","Event name: the plan says \"The Passion of Shakespeare\", the site says \"Selected Works of Shakespeare\". Pick one for the event page","2026-12-18"],
+ ["bcn-event","The BCN Studio","Event-page materials to Rebeca via the Studio's form (never email or WhatsApp): copy, images, strobe warning, 90 min with interval","2027-01-10"],
+ ["bcn-link","The BCN Studio","Ticket link live: put it on the site (Shows, Marketing) and in the Instagram bio","2027-01-17"],
+ ["bcn-tech","The BCN Studio","Lights: €100 for the Studio to design and program (cash at first tech), or our own technician (they suggest Milla, Alex or Lena). Name the technician on the Cue Sheet tab","2027-02-28"],
+ ["bcn-cues","The BCN Studio","Fill in the Cue Sheet tab and upload the tech files to their folder (light: program · sound: push play · video: mixed)","2027-04-01"],
+ ["bcn-comps","The BCN Studio","Comps: 5 free and 5 at 10% off. Decide who gets the codes","2027-03-31"],
+ ["bcn-print","The BCN Studio","Send the Studio a printed poster (they hang it outside) and flyers for inside","2027-03-15"],
+ ["bcn-sales","The BCN Studio","Watch sales: the Studio can cancel a show the day before if fewer than 10 tickets are sold, and we pay €195 for any show we cancel less than 30 days out","2027-04-17"],
+ ["bcn-invoice","The BCN Studio","After the run: Mike (mike@thebcnstudio.com) emails the final amount; invoice The BCN Studio (10% IVA)","2027-05-20"],
  ["venue","This week","Lock the venue in writing: dates, fee or box-office split, tech spec, get-in times, deposit","2026-11-30"],
  ["script","This week","Lock the script: final scene order and cuts (R&J out)","2026-11-30"],
  ["doubling","This week","Doubling chart for 8 men and 4 women","2026-11-30"],
@@ -3785,16 +3803,16 @@ const TD_SEED=[
  ["sm-casting","Social media","Casting-call posts as the first campaign","2026-12-01"],
  ["sm-plan","Social media","Posting plan: cast reveals (Jan), Diigima rehearsal clips, ticket pushes",""],
  ["st-tracks","Soundtrack","Choose tracks and map them to scenes and transitions",""],
- ["st-rights","Soundtrack","Check music rights (SGAE) with the venue",""],
+ ["st-rights","Soundtrack","Check music rights (SGAE) with The BCN Studio",""],
  ["st-mix","Soundtrack","Rough mix ready for rehearsals","2027-01-31"],
- ["tickets","Production","Ticketing platform and prices (or the venue's box office)",""],
+ ["tickets","Production","Tickets are sold by The BCN Studio: €15 online, €17 at the door, 50 a night",""],
  ["crew","Production","Find a stage manager and a light/sound operator",""],
  ["costumes","Production","Costumes and props: budget and owner",""],
  ["fights","Production","Fight choreography plan (Hamlet/Laertes)",""],
  ["charity","Production","Confirm with Save the Children Spain how we can use their name",""],
- ["insurance","Production","Check Arms and Legs insurance covers the venue and dates",""],
- ["budget","Production","One-page budget: costs vs ticket income",""]
-].map(([k,sec,t,due],i)=>({k,sec,t,due,o:i}));
+ ["insurance","Production","Check Arms and Legs insurance covers The BCN Studio, 22 April – 16 May",""],
+ ["budget","Production","One-page budget: costs vs ticket income (50 seats × €15–17 a show, after 10% IVA, 5% card fees and the split)",""]
+].map(([k,sec,t,due],i)=>({k,sec,t,due,o:i,...(k==="bcn-green"?{done:true}:{})}));
 let todos={},tdSub=false;
 function ensureTodo(){if(tdSub||!db||!isOwner||!db.collection)return;tdSub=true;db.collection("todos").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{if(d.exists)m[d.id]=d.data()});todos=m;rerender()},()=>{})}
 function todoList(){const base=TD_SEED.map(x=>({...x,...(todos[x.k]||{}),k:x.k,custom:false}));
@@ -3903,7 +3921,7 @@ function pRehearsals(){
     <div class="ryou">${meSelect()}</div>
     ${(()=>{const months={};SAT_ALL.forEach(x=>{const m=new Date(x[0]+"T12:00").toLocaleDateString("en-GB",{month:"long",year:"numeric"});(months[m]=months[m]||[]).push(x)});
       return `<p class="tbcline"><span class="tbc">TBC</span> Saturday dates and plan to be confirmed</p><div class="legend2"><span><i class="satphase mos"></i>Mosaics</span><span><i class="satphase combat"></i>Stage combat</span><span><i class="satphase"></i>Workshop</span><span><i class="satphase scene"></i>Scene work</span><span><i class="satphase run"></i>Run-through</span></div>`+Object.entries(months).map(([m,xs])=>`<h3 class="smonth">${m}</h3><ol class="sched">${xs.map(satRow).join("")}</ol>`).join("")})()}
-    <div class="satafter"><span class="ckick">Then</span> <b>Venue rehearsals · ${TECH.label}</b> at The BCN Studio, before opening night on Saturday 24 April.</div>
+    <div class="satafter"><span class="ckick">Then</span> <b>Venue rehearsals · ${TECH.label}</b> at The BCN Studio. Then the run: every Saturday &amp; Sunday from 24 April, call 18:00. <a href="#shows">Show dates →</a></div>
   </section>
   <section class="rsec" aria-labelledby="r2">
     <div class="rhead"><span class="rnum" aria-hidden="true">2</span><div><p class="ckick">Theory · the school · drop in</p><h2 id="r2">Text sessions at the round table</h2><p class="clede">${VENUES.bcs.name}, ${VENUES.bcs.area} · Mon–Fri, 15:30–17:30 or 17:30–19:30 · first session Tuesday 10 November, 13:30</p></div></div>
@@ -3988,8 +4006,8 @@ function pMarketing(){
     insta:[
       ["Post · open casting workshop","The Open Casting Workshop poster (Instagram size, from the Posters page). Pin it to the top of the grid until 19 December.","🎭 OPEN CASTING WORKSHOP · Selected Works of Shakespeare\n📅 Saturday 19 December · 9:30–12:00 (starts 9:30 sharp)\n📍 Centre Cultural Albareda, C/ Albareda 22–24, Poble-sec\n\nNot a normal audition: a full working session, run like a live rehearsal. We work on the text, the verse and the scenes, on our feet, and everyone takes part. Worth coming even if you don't join the show. Casting is announced after the workshop.\n\nAn English-language theatre piece, 8-show run from April 2027. Casting across Macbeth, Hamlet, A Midsummer Night's Dream, The Taming of the Shrew, Richard III, Coriolanus, As You Like It and Romeo & Juliet. Also looking for an Assistant Producer.\n\nA cast of 12–13: actors play double roles.\n\n👉 Register at shakespeareshow.actor/#vacancies\n⏳ Registration closes Thursday 17 December, 21:30. Places are limited.\n\n#Shakespeare #Barcelona #BarcelonaTheatre #Casting #ActorsBarcelona #EnglishTheatre #OpenCasting #PobleSec"],
       ["Stories · open casting workshop","The Stories-size poster, with a link sticker to shakespeareshow.actor/#vacancies and a countdown sticker to the registration deadline, Thursday 17 December 21:30.","Open casting, Saturday 19 Dec, 9:30 · Albareda, Poble-sec. Register via the link by Thu 17 Dec, 21:30 🎭"],
-      ["Carousel · the four themes","Company poster first, then Love, Power, Madness and Hate. Last slide: dates + ticket link in bio.","Love. Power. Madness. Hate. Selected Works of Shakespeare: opening Saturday 24 April, the Sant Jordi weekend, at The BCN Studio, Barcelona. 🎟️ Link in bio."],
-      ["Reel · 'The Evening'","The scenes shelf scrolling left to right, synced to music; ends on the countdown.","The running order, one volume at a time. Curtain Saturday 24 April, 20:00, at The BCN Studio."],
+      ["Carousel · the four themes","Company poster first, then Love, Power, Madness and Hate. Last slide: dates + ticket link in bio.","Love. Power. Madness. Hate. Selected Works of Shakespeare: opening Saturday 24 April, the Sant Jordi weekend, at @thebcnstudio, Barcelona. 🎟️ Link in bio."],
+      ["Reel · 'The Evening'","The scenes shelf scrolling left to right, synced to music; ends on the countdown.","The running order, one volume at a time. Curtain Saturday 24 April, 20:00, at @thebcnstudio."],
       ["Post · character spotlight","Volume cover + headshot + one line from the scene.","\"Get thee to a nunnery.\" Chrystele Alix is our Ophelia. Hamlet, Act 3 Scene 1."],
       ["Stories · countdown","Countdown sticker to opening night, poll ('Which play are you?'), quiz on quotes.","Daily in show weeks: 'Tonight 20:00', with the venue tagged, with a link sticker."]]};
   const phases=[["Now – Dec","Build","Open Casting Workshop Sat 19 Dec (post + Stories, register via shakespeareshow.actor/#vacancies by Thu 17 Dec 21:30). Lock cast and crew, photograph headshots, collect actor handles for tagging."],["Early Jan","Tease","4 theme drops, one a week: Love, Power, Madness, Hate. No dates yet. Plant the look."],["Feb","Announce","Company poster + carousel of the 4 themes: opening night Saturday 24 April at The BCN Studio. Ticket link live once The BCN Studio's event page is up."],["Mar","Reveal","Weekly cast reveals + Saturday BTS from Albareda. Tag actors and venue."],["1–22 Apr","Push","Countdown to Shakespeare’s birthday and Sant Jordi, tech-week content, 'last tickets' Stories, press and partner reposts."],["24 Apr – 9 May","Run","Opening night on 24 April (plus 15–16 May if confirmed), show-night Stories at 18:00 and 19:45, audience reactions, 'final weekend' push."]];
@@ -4024,10 +4042,19 @@ function pMarketing(){
   <div class="postgrid">${posts.tiktok.map(([t,v,c,n])=>`<div class="card post"><div class="kicker">TikTok</div><h3>${esc(t)}</h3><span class="small">Video</span><div class="meta">${esc(v)}</div><span class="small">Caption</span><div class="cap">${esc(c)}</div><span class="small">Notes</span><div class="meta">${esc(n)}</div></div>`).join("")}</div>
   <h2>Example <em>Instagram</em></h2>
   <div class="postgrid">${posts.insta.map(([t,v,c])=>`<div class="card post"><div class="kicker">Instagram</div><h3>${esc(t)}</h3><span class="small">Content</span><div class="meta">${esc(v)}</div><span class="small">Caption</span><div class="cap" style="white-space:pre-line">${esc(c)}</div><button type="button" class="btn sm" style="margin-top:10px" data-copycap="${esc(c)}">Copy caption</button></div>`).join("")}</div>
+  <h2>With <em>The BCN Studio</em></h2>
+  <div class="card"><dl class="facts">
+    <div><dt>Tag</dt><dd><b>${BCN.ig}</b> on every post so they can re-share it</dd></div>
+    <div><dt>Event page</dt><dd>Rebeca (${BCN.rebeca}) builds it. All materials go through the Studio's form, never by email or WhatsApp</dd></div>
+    <div><dt>They do</dt><dd>Re-share our Instagram, tell their community and past audiences, print and hang our poster outside, put out our flyers inside</dd></div>
+    <div><dt>We do</dt><dd>Personal outreach: email, WhatsApp, community groups, our own contacts and past audiences in Barcelona</dd></div>
+    <div><dt>Warnings</dt><dd>Strobe lighting · in English · about 90 minutes with a 10-minute interval</dd></div>
+    <div><dt>Codes</dt><dd>5 comps and 5 at 10% off for guests. The company gets 15% off Studio tickets during the run's quarter</dd></div>
+  </dl></div>
   <h2>The <em>ticket</em></h2>
   <div class="card"><img src="${IMG.ticket}" data-full="${IMG_FULL.ticket}" data-dl="selected-works-of-shakespeare-ticket.jpg" alt="Ticket design" tabindex="0" role="button" aria-label="Open the ticket full size" style="width:100%;display:block" loading="lazy">
     <div class="btns"><a class="btn sm" href="${IMG_FULL.ticket}" download="selected-works-of-shakespeare-ticket.jpg">Download ticket</a></div>
-    <dl class="facts" style="margin-top:12px"><div><dt>Venue</dt><dd>${VENUE_TBA.note}</dd></div><div><dt>Times</dt><dd>Doors 19:30 · Curtain 20:00</dd></div><div><dt>Price</dt><dd>${TICKETS.online} online · ${TICKETS.door} at the door</dd></div><div><dt>Sales link</dt><dd class="meta">Coming from The BCN Studio (Rebeca sets up the event page)</dd></div></dl></div>
+    <dl class="facts" style="margin-top:12px"><div><dt>Venue</dt><dd>${VENUE_TBA.note}</dd></div><div><dt>Dates</dt><dd>Sat &amp; Sun, 24 April – 9 May (15–16 May TBC)</dd></div><div><dt>Times</dt><dd>Doors 19:30 · Curtain 20:00</dd></div><div><dt>Price</dt><dd>${TICKETS.online} online · ${TICKETS.door} at the door</dd></div><div><dt>Sales link</dt><dd class="meta">Coming from The BCN Studio (Rebeca sets up the event page)</dd></div></dl></div>
   ${notesBlock("marketing-notes","Marketing notes","Handles, ticket links and posting schedule notes go here.")}`;
 }
 /* ---------- Staging hub ---------- */
@@ -4198,6 +4225,7 @@ function pStaging(){
   const ph=(f,alt)=>`<figure><img src="staging/${f}.jpg" data-full="staging/${f}.jpg" data-dl="${f}.jpg" alt="${esc(alt)}" tabindex="0" role="button" aria-label="Open photo full size: ${esc(alt)}" loading="lazy"></figure>`;
   return `<div class="chero"><p class="ckick">Staging</p><h1>Staging</h1>
     <p class="clede">Most of the cast never exchange a word. Of the 153 possible pairs of actors, 98 never speak to each other or share a scene. The only time everyone is on stage together is the opening mosaic, which is wordless and uses the whole company.</p></div>
+  <div class="card venue" style="margin:4px 0 18px"><div><span class="small">The room · The BCN Studio</span><h3>A small studio, audience close</h3><div class="meta">${HOUSE.layout}, so the front row sits on the stage floor. If the Studio uses the 60-seat layout, 10 more seats go in the stage-right wing: keep entrances, props and quick changes out of that wing until the layout is confirmed. Tech level is high: lights programmed, sound on push-play, mixed video. Every cue goes on the Cue Sheet tab of the production plan.</div></div><a class="btn sm" href="#transitions">Cue sheet →</a></div>
   <nav class="stjump" aria-label="Staging sections">${secs.map(([id,l])=>`<button type="button" data-jumpto="${id}">${l}</button>`).join("")}</nav>
 
   <section class="cost" id="st-trans"><div class="costhead"><span class="rnum sm">1</span><h2>Transitions</h2></div>
