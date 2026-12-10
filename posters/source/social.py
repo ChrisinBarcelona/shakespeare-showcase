@@ -33,7 +33,16 @@ def wrap600(text, size, width):
         else: cur = t
     return lines + [cur]
 
-def art(key, bg, W, H, pid):
+import re as _re
+_BOAR = _re.search(r' d="([^"]+)"', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "boar.svg")).read()).group(1)
+def boar_moon(tall):
+    # Richard III: the boar from the Figma poster, hanging in a full moon (replaces the crown)
+    cx, cy, r, bh, top = (540, 470, 360, 640, 170) if tall else (540, 300, 250, 430, 95)
+    k = bh / 430.0; bw = 388 * k
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#B492D2"/>'
+            f'<path transform="translate({cx-bw/2:.1f},{top}) scale({k:.4f})" fill="{INK}" fill-rule="evenodd" d="{_BOAR}"/>')
+
+def art(key, bg, W, H, pid, close=True):
     rnd = random.Random(pid + str(H))
     tall = H > 1500
     ground = H * (.52 if not tall else .56)
@@ -42,11 +51,34 @@ def art(key, bg, W, H, pid):
         '<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.05"/></filter>',
         f'<radialGradient id="vig" cx=".5" cy=".38" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>',
         f'<rect width="{W}" height="{H}" fill="{bg}"/>',
-        f'<g fill="{INK}">{motif(key, W/2, 0 if key not in ("hamlet","midsummer","ayli") else H*.05, ground - figh - 20 if key != "ayli" else ground+8, bg, rnd)}</g>',
+        (lambda m: boar_moon(tall) if key == "richard" else f'<g fill="{INK}">{m}</g>')(motif(key, W/2, 0 if key not in ("hamlet","midsummer","ayli") else H*.05, ground - figh - 20 if key != "ayli" else ground+8, bg, rnd)),
         f'<g fill="{INK}">{FIGS[key](ground + 6, figh)}</g>',
         f'<path d="{grass(ground, rnd, W)}" fill="{INK}"/><rect y="{ground+40}" width="{W}" height="{H-ground}" fill="{INK}"/>',
-        f'<rect width="{W}" height="{H}" fill="url(#vig)"/>',
-        f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".12"/></svg>'])
+        f'<rect width="{W}" height="{H}" fill="url(#vig)"/>'] + ([f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".12"/></svg>'] if close else []))
+
+def full(p, W, H):
+    """The finished piece: website art plus the copy, in the site's fonts."""
+    pid, key, bg, h1, h2, hook = p
+    tall = H > 1500
+    texts, _ = layout(p, W, H)
+    out = [art(key, bg, W, H, "company" if pid == "passion" else pid, close=False)]
+    hooks = [t for t in texts if t["name"].startswith("Hook")]
+    if hooks:  # rewrap the hook into balanced lines
+        full_hook = " ".join(t["text"] for t in hooks); size = hooks[0]["size"]; y0 = hooks[0]["top"] + .969 * size
+        tw = measure(full_hook, "Inter600", size); cap = 780 if tall else W - 160
+        lines = wrap600(full_hook, size, cap if tw <= cap else min(cap, tw / 2 * 1.12))
+        texts = [t for t in texts if not t["name"].startswith("Hook")] + [dict(hooks[0], name=f"Hook {i}", text=l, top=y0 + i * size * 1.3 - .969 * size) for i, l in enumerate(lines)]
+    for t in texts:
+        base = t["top"] + .969 * t["size"]
+        if t["name"] in ("Title", "Subtitle"):
+            out.append(f'<text x="{t["x"]:.0f}" y="{base:.0f}" font-family="Tight" font-weight="600" font-size="{t["size"]:.0f}" letter-spacing="{-t["size"]*.045:.1f}" fill="{t["color"]}">{esc(t["text"])}</text>')
+        else:
+            w = 600 if t["style"] == "Semi Bold" else 500
+            anchor = ' text-anchor="end"' if t.get("align") == "RIGHT" else ""
+            ls = f' letter-spacing="{t["ls"]:.2f}"' if t["ls"] else ""
+            out.append(f'<text x="{t["x"]:.0f}" y="{base:.0f}"{anchor} font-family="Inter" font-weight="{w}" font-size="{t["size"]:.0f}"{ls} fill="{t["color"]}" fill-opacity="{t["opacity"]}">{esc(t["text"])}</text>')
+    out.append(f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".12"/></svg>')
+    return "".join(out)
 
 def T(name, text, style, size, x, base, color, op=1, ls=0, align="LEFT"):
     return dict(name=name, text=text, style=style, size=round(size, 1), x=round(x, 1), top=round(base - .969 * size, 1),
@@ -102,6 +134,9 @@ if __name__ == "__main__":
             open(os.path.join(OUT, "html", name + ".html"), "w").write(
                 f"<!doctype html><html><head><meta charset='utf-8'><style>html,body{{margin:0;background:#000}}</style></head><body>{art(p[1], p[2], W, H, "company" if p[0]=="passion" else p[0])}</body></html>")
             jobs.append([name, W, H])
+            open(os.path.join(OUT, "html", "full-" + name + ".html"), "w").write(
+                f"<!doctype html><html><head><meta charset='utf-8'><style>{FONTS}html,body{{margin:0;background:#000}}</style></head><body>{full(p, W, H)}</body></html>")
+            jobs.append(["full-" + name, W, H])
             texts, (g, k) = layout(p, W, H)
             specs[name] = dict(W=W, H=H, bg=p[2], ground=g, scale=k, texts=texts)
     json.dump(jobs, open(os.path.join(OUT, "jobs.json"), "w"))
