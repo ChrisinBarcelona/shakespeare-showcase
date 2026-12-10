@@ -1,5 +1,5 @@
 import base64, os, random, math, json, sys
-# Selected Works of Shakespeare: poster generator.
+# The Passion of Shakespeare: poster generator (ticket + share card; the Instagram set is social.py).
 # Symbols, figures and colours as before; type and placement now mirror the website
 # (Inter Tight titles, Inter text, left-aligned, two-tone headline, small labels, colour tags).
 # Usage: python3 gen.py <fonts dir> <out dir>
@@ -231,7 +231,7 @@ POSTERS = [
      "Though this be madness, yet there is method in't.", "Hamlet, II.ii"),
     ("hate", "coriolanus", "#D9822B", "The Hate", "of Shakespeare", [("Coriolanus", PLAYCOL["Coriolanus"]), ("Richard III", PLAYCOL["Richard III"])],
      "I do hate thee worse than a promise-breaker.", "Coriolanus, I.viii"),
-    ("company", "all", "#D8432A", "Selected Works", "of Shakespeare", [(t, c) for t, (c, _) in THEMES.items()],
+    ("company", "all", "#D8432A", "The Passion", "of Shakespeare", [(t, c) for t, (c, _) in THEMES.items()],
      "All the world's a stage.", "As You Like It, II.vii"),
     ("macbeth", "macbeth", "#D8432A", "Macbeth", "The Power of Shakespeare", [("Power", THEMES["Power"][0])], "Fair is foul, and foul is fair.", "Macbeth, I.i"),
     ("hamlet", "hamlet", "#7FA2BE", "Hamlet", "The Madness of Shakespeare", [("Madness", THEMES["Madness"][0])], "Alas, poor Yorick!", "Hamlet, V.i"),
@@ -308,7 +308,7 @@ def poster(p, W, H):
     if tall:
         foot.append(f'<text x="{M}" y="{by+46}" font-family="Inter" font-weight="500" font-size="{fs-4}" fill="{GREY}">shakespeareshow.actor</text>')
     foot.append(f'<line x1="{M}" y1="{limit+14}" x2="{W-M}" y2="{limit+14}" stroke="{WHITE}" stroke-opacity=".14" stroke-width="2"/>')
-    kick = "A CHRIS KELLY PRODUCTION" + ("" if h1.startswith("Selected") else " · Selected Works of Shakespeare")
+    kick = "A CHRIS KELLY PRODUCTION" + ("" if h1 == "The Passion" else " · The Passion of Shakespeare")
     two = h2 == "of Shakespeare"
     for k in [1, .94, .88, .82, .76, .7, .64]:
         out = []
@@ -351,7 +351,7 @@ def ticket():
          f'<rect x="0" y="400" width="1180" height="220" fill="{INK}"/>',
          f'<g fill="{INK}">{motif("all", 1080, 20, 380, bg, random.Random(3))}</g>',
          f'<text x="72" y="100" font-family="Inter" font-weight="600" font-size="28" fill="{INK}" fill-opacity=".75">A CHRIS KELLY PRODUCTION</text>',
-         f'<text x="66" y="210" font-family="Tight" font-weight="600" font-size="104" letter-spacing="-4.6" fill="{INK}">Selected Works</text>',
+         f'<text x="66" y="210" font-family="Tight" font-weight="600" font-size="104" letter-spacing="-4.6" fill="{INK}">The Passion</text>',
          f'<text x="66" y="310" font-family="Tight" font-weight="600" font-size="104" letter-spacing="-4.6" fill="{INK}" fill-opacity=".55">of Shakespeare</text>']
     s += [f'<text x="72" y="500" font-family="Inter" font-weight="600" font-size="30" fill="{WHITE}">The BCN Studio · Poble-sec, Barcelona</text>',
          f'<text x="72" y="548" font-family="Inter" font-weight="500" font-size="24" fill="{GREY}">Date ________  ·  Doors 19:30  ·  Curtain 20:00</text>',
@@ -394,8 +394,8 @@ def share_card():
         f'<rect width="{W}" height="{H}" fill="url(#vig)"/>',
         f'<path d="{grass(ground, rnd, W)}" fill="{INK}"/><rect y="{ground+40}" width="{W}" height="{H-ground}" fill="{INK}"/>',
         f'<text x="64" y="{ground+72}" font-family="Inter" font-weight="600" font-size="22" fill="{GREY}">A CHRIS KELLY PRODUCTION · Opens 24 April 2027 · The BCN Studio, Barcelona</text>',
-        f'<text x="60" y="{ground+148}" font-family="Tight" font-weight="600" font-size="78" letter-spacing="-3.5" fill="{WHITE}">Selected Works <tspan fill="{GREY}">of Shakespeare</tspan></text>',
-        f'<text x="64" y="{ground+196}" font-family="Inter" font-weight="500" font-size="24" fill="{WHITE}" fill-opacity=".85">Love · Power · Madness · Hate  —  Saturdays &amp; Sundays, curtain 20:00</text>',
+        f'<text x="60" y="{ground+148}" font-family="Tight" font-weight="600" font-size="78" letter-spacing="-3.5" fill="{WHITE}">The Passion <tspan fill="{GREY}">of Shakespeare</tspan></text>',
+        f'<text x="64" y="{ground+196}" font-family="Inter" font-weight="500" font-size="24" fill="{WHITE}" fill-opacity=".85">Every feeling Shakespeare ever wrote, in one night  —  weekends, 20:00</text>',
         f'<rect width="{W}" height="{ground+30}" filter="url(#grain)" opacity=".12"/></svg>'])
 
 os.makedirs(os.path.join(OUT, "html"), exist_ok=True)

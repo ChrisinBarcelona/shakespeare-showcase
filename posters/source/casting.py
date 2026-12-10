@@ -1,4 +1,4 @@
-# Casting workshop posters (Instagram 1080x1350 + Stories 1080x1920) in the Selected Works design.
+# Casting workshop posters (Instagram 1080x1350 + Stories 1080x1920) in the website design.
 # Reuses the drawing helpers from gen.py. Usage: python3 casting.py <fonts dir> <out dir>
 import os, sys, json, random
 SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen.py")).read().split("os.makedirs(")[0]
@@ -63,9 +63,9 @@ def casting(W, H):
     s1 = fit("Open Casting Workshop", (136 if tall else 112), TW)
     y += s1 * .92 + 8
     s.append(f'<text x="{M-s1*.04:.0f}" y="{y:.0f}" font-family="Tight" font-weight="600" font-size="{s1:.0f}" letter-spacing="{-s1*.045:.1f}" fill="{WHITE}">Open Casting Workshop</text>')
-    s2 = fit("for Selected Works of Shakespeare", (62 if tall else 52), TW)
+    s2 = fit("for The Passion of Shakespeare", (62 if tall else 52), TW)
     y += s2 * 1.15
-    s.append(f'<text x="{M-s2*.04:.0f}" y="{y:.0f}" font-family="Tight" font-weight="600" font-size="{s2:.0f}" letter-spacing="{-s2*.045:.1f}" fill="{GREY}">for Selected Works of Shakespeare</text>')
+    s.append(f'<text x="{M-s2*.04:.0f}" y="{y:.0f}" font-family="Tight" font-weight="600" font-size="{s2:.0f}" letter-spacing="{-s2*.045:.1f}" fill="{GREY}">for The Passion of Shakespeare</text>')
     ins = round(28 * k) if tall else 25
     y += ins * 1.9
     s.append(f'<text x="{M}" y="{y:.0f}" font-family="Inter" font-weight="500" font-size="{ins}" fill="{WHITE}" fill-opacity=".85">An English-language theatre piece · weekends, April–May 2027 · The BCN Studio</text>')

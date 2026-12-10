@@ -1,8 +1,8 @@
-# Selected Works of Shakespeare
+# The Passion of Shakespeare
 
 **A CHRIS KELLY PRODUCTION** · The BCN Studio, C/ d'Elkano 26, 1A, Poble-sec, Barcelona · Opens Saturday 24 April 2027 (the Sant Jordi weekend), then Saturdays & Sundays to 9 May (15–16 May TBC) · Doors 19:30 · Curtain 20:00
 
-**Love · Power · Madness · Hate.** The production site for an evening of scenes from eight Shakespeare plays: the running order, the scripts, the company, Saturday rehearsals, rehearsal booking, the marketing materials and the pitch for theatres (`#pitch`).
+**Every feeling Shakespeare ever wrote, in one night.** The production site for an evening of scenes from eight Shakespeare plays: the running order, the scripts, the company, Saturday rehearsals, rehearsal booking, the marketing materials and the pitch for theatres (`#pitch`).
 
 Live at [shakespeareshow.actor](https://shakespeareshow.actor) (and chrisinbarcelona.github.io/shakespeare-showcase).
 
@@ -10,7 +10,7 @@ Live at [shakespeareshow.actor](https://shakespeareshow.actor) (and chrisinbarce
 
 | Where | Name |
 |---|---|
-| Official title (tickets, venue listing, press, programme) | **Selected Works of Shakespeare** |
+| Official title (tickets, venue listing, press, programme) | **The Passion of Shakespeare** |
 | Campaign titles (posters, social) | **The Love / The Power / The Madness / The Hate of Shakespeare** |
 
 Themes by play: Love = Midsummer, Shrew, As You Like It · Power = Macbeth, Richard III · Madness = Hamlet (and Lady Macbeth) · Hate = Coriolanus (and Richard III).
