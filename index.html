@@ -328,7 +328,7 @@ a.book{display:block;text-decoration:none}
 @media (max-width:700px){.sitefoot .charity{margin-left:0;flex-basis:100%;text-align:left;margin-top:6px}}
 .excard:hover .exico{transform:translateY(-2px) scale(1.04)}
 @media (prefers-reduced-motion:reduce){.excard:hover .exico{transform:none}}
-.callrow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #262626;border-bottom:1px solid #262626;margin:26px 0 8px}
+.callrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));border-top:1px solid #262626;border-bottom:1px solid #262626;margin:26px 0 8px}
 .callrow div{padding:18px;border-left:1px solid #262626;text-align:center}.callrow div:first-child{border-left:0}
 .callrow b{display:block;font-family:var(--fd);font-weight:400;font-size:clamp(28px,5vw,44px);color:var(--paper)}
 .callrow span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -2362,7 +2362,7 @@ const SHOWS_TBC=["2027-05-15","2027-05-16"];
 const SHOWS_CONF=SHOWS.filter(d=>!SHOWS_TBC.includes(d));
 const VENUE_TBA={name:"The BCN Studio",note:"The BCN Studio · C/ d'Elkano 26, 1A · Poble-sec, Barcelona",web:"https://www.thebcnstudio.com"};
 const TICKETS={online:"€15",door:"€17",run:"About 90 minutes, with a 10-minute interval"};
-const CALL=[["18:00","Arrive"],["18:30–19:30","Warm-up"],["19:30","Doors"],["20:00","Curtain"],["21:30","End"]];
+const CALL=[["18:00","Arrive"],["18:30","Warm-up"],["19:30","Doors"],["20:00","Curtain"],["21:30","End"]];
 const CREW=[
  {key:"chris-kelly",name:"Chris Kelly",role:"Director",fixed:true,link:"https://arttmanagement.com/portfolio/christopher-kelly/",linkLabel:"Art-T Management ↗",link2:"https://www.imdb.com/name/nm5854428/",link2Label:"IMDb ↗"},
  {key:"adrian-p-smith",name:"Adrian P. Smith",role:"Set Director",field:"crewStatus",note:"Also plays Polonius"},
