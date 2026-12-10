@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selected Works of Shakespeare</title>
-<meta name="description" content="A CHRIS KELLY PRODUCTION. Love, power, madness and hate: scenes from eight of Shakespeare's plays in one evening. Opening night Friday 23 April 2027, Shakespeare's birthday, then Thursdays to Saturdays until 15 May in Barcelona. Curtain 20:00.">
+<meta name="description" content="A CHRIS KELLY PRODUCTION. Love, power, madness and hate: scenes from eight of Shakespeare's plays in one evening. At The BCN Studio, Poble-sec, Barcelona: Saturdays and Sundays from 24 April 2027, the Sant Jordi weekend. Curtain 20:00.">
 <meta name="theme-color" content="#000000">
 <script>(function(){try{var t=localStorage.getItem("ss_theme")||"dark";if(t==="light"){document.documentElement.classList.add("light");document.querySelector('meta[name="theme-color"]').content="#fafaf9"}}catch(e){}})()</script>
 <link rel="canonical" href="https://shakespeareshow.actor/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Selected Works of Shakespeare">
 <meta property="og:title" content="Selected Works of Shakespeare">
-<meta property="og:description" content="Love · Power · Madness · Hate. A CHRIS KELLY PRODUCTION. Opens 23 April 2027, Shakespeare's birthday, in Barcelona.">
+<meta property="og:description" content="Love · Power · Madness · Hate. A CHRIS KELLY PRODUCTION. Opens Saturday 24 April 2027 at The BCN Studio, Barcelona.">
 <meta property="og:url" content="https://shakespeareshow.actor/">
 <meta property="og:image" content="https://shakespeareshow.actor/posters/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Selected Works of Shakespeare: a garland of emblems over the company in silhouette on a red sky">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Selected Works of Shakespeare">
-<meta name="twitter:description" content="Love · Power · Madness · Hate. Opens 23 April 2027, Shakespeare's birthday, in Barcelona.">
+<meta name="twitter:description" content="Love · Power · Madness · Hate. Opens Saturday 24 April 2027 at The BCN Studio, Barcelona.">
 <meta name="twitter:image" content="https://shakespeareshow.actor/posters/share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D8432A'/%3E%3Cpath d='M14 46V24l9 9 9-15 9 15 9-9v22Z' fill='%23111'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2318,6 +2318,7 @@ const fmtShort=d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",mo
 /* ================= PRODUCTION DATA ================= */
 const VENUES={
   albareda:{name:"Centre Cultural Albareda",addr:"Carrer d'Albareda, 22–24, 08004 Barcelona",area:"Poble-sec",tel:"934 433 719",map:"https://www.google.com/maps/search/?api=1&query=Centre+Cultural+Albareda+Barcelona"},
+  bcnstudio:{name:"The BCN Studio",addr:"Carrer d'Elkano, 26, 1A, 08004 Barcelona",area:"Poble-sec",tel:"",web:"https://www.thebcnstudio.com",map:"https://www.google.com/maps/search/?api=1&query=The+BCN+Studio+Carrer+d%27Elkano+26+Barcelona"},
   bcs:{name:"Barcelona Code School",addr:"Carrer de París, 157, 08036 Barcelona",area:"Eixample",tel:"",map:"https://www.google.com/maps/search/?api=1&query=Barcelona+Code+School+Carrer+de+Par%C3%ADs+157"}
 };
 const SAT_ALL=[
@@ -2350,14 +2351,18 @@ const SAT_AT={"2026-11-28":{v:"bcs",from:"09:30",to:"12:00",slots:["09:45","10:4
 const satAt=d=>{const o=SAT_AT[d]||{};return{venue:VENUES[o.v||"albareda"],from:o.from||"09:00",to:o.to||"11:30",slots:o.slots||["09:15","10:30"],where:o.where||"",moved:!!SAT_AT[d]}};
 const SATURDAYS=SAT_ALL.filter(x=>x[1]).map(x=>x[0]);
 const FIRST={date:"2026-11-10",time:"13:30",what:"Full read-through & first dramaturgy session"};
-const TECH={date:"2027-04-22",label:"Thu 22 April 2027 (approx.)"};
+const TECH={date:"2027-04-22",label:"Thu 22 & Fri 23 April 2027 · 10:00–13:00"};
 const SAT_TIMES=[["09:00","Check in"],["09:15","First practical"],["10:15","Break"],["10:30","Second practical"],["11:30","Close"]];
 const SAT_PLAN=Object.fromEntries(SAT_ALL.filter(x=>x[1]).map(x=>[x[0],[x[1],x[2],x[3]]]));
 const CLASSES=["Dramaturgy","Language breakdown","Rhythm & iambic pentameter","Character objectives","Super-objectives","Tensions","Run-throughs"];
 function mapEmbed(v){return `<div class="rmap"><iframe title="Map: ${esc(v.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(v.name+", "+v.addr)}&output=embed"></iframe><div class="rmapfoot"><div><b>${esc(v.name)}</b><span>${esc(v.addr)}</span></div><a class="btn sm" href="${v.map}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div>`}
-const SHOWS=(()=>{const a=[];for(let x=new Date(2027,3,23);x<=new Date(2027,4,15);x.setDate(x.getDate()+1)){if([4,5,6].includes(x.getDay()))a.push(dkey(x))}return a})();
-const VENUE_TBA={name:"Venue to be announced",note:"Barcelona · venue to be announced"};
-const CALL=[["18:00","Arrive"],["18:30–19:30","Warm-up"],["20:00","Curtain"]];
+/* The BCN Studio production plan (Dec 2026): weekends, Sat & Sun. The fourth weekend (15–16 May) is still to be confirmed by the venue. */
+const SHOWS=["2027-04-24","2027-04-25","2027-05-01","2027-05-02","2027-05-08","2027-05-09","2027-05-15","2027-05-16"];
+const SHOWS_TBC=["2027-05-15","2027-05-16"];
+const SHOWS_CONF=SHOWS.filter(d=>!SHOWS_TBC.includes(d));
+const VENUE_TBA={name:"The BCN Studio",note:"The BCN Studio · C/ d'Elkano 26, 1A · Poble-sec, Barcelona",web:"https://www.thebcnstudio.com"};
+const TICKETS={online:"€15",door:"€17",run:"About 90 minutes, with a 10-minute interval"};
+const CALL=[["18:00","Arrive"],["18:30–19:30","Warm-up"],["19:30","Doors"],["20:00","Curtain"],["21:30","End"]];
 const CREW=[
  {key:"chris-kelly",name:"Chris Kelly",role:"Director",fixed:true,link:"https://arttmanagement.com/portfolio/christopher-kelly/",linkLabel:"Art-T Management ↗",link2:"https://www.imdb.com/name/nm5854428/",link2Label:"IMDb ↗"},
  {key:"adrian-p-smith",name:"Adrian P. Smith",role:"Set Director",field:"crewStatus",note:"Also plays Polonius"},
@@ -2457,7 +2462,7 @@ if(me&&!CAST.includes(me)&&!CREW.some(c=>c.name===me)&&!(typeof PEOPLE!=="undefi
 let selScene=null;
 const today=new Date();today.setHours(0,0,0,0);
 let week=WEEKS.findIndex(ws=>ws[ws.length-1]>=today);if(week<0)week=WEEKS.length-1;
-const DEFAULT_SHOW="2027-04-23T20:00";
+const DEFAULT_SHOW="2027-04-24T20:00";
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2575,7 +2580,7 @@ function jumpBookings(){if(location.hash!=="#mybookings")return false;const el=$
 window.addEventListener("hashchange",()=>{route();if(!jumpBookings())window.scrollTo(0,0)});
 
 /* ================= PAGES ================= */
-function showDate(){const s=(content.settings&&content.settings.openingNight)||DEFAULT_SHOW;return new Date(s)}
+function showDate(){let s=(content.settings&&content.settings.openingNight)||DEFAULT_SHOW;if(s.startsWith("2027-04-23"))s=DEFAULT_SHOW;return new Date(s)}
 function pHome(){
   const accepted=CAST.filter(n=>statusOf(n)==="accepted").length;
   const booked=Object.values(bookings).filter(b=>b.type==="scene").length;
@@ -2583,10 +2588,10 @@ function pHome(){
   const nextSat=SATURDAYS.find(d=>new Date(d+"T11:00")>new Date())||SATURDAYS[SATURDAYS.length-1];
   return `<section class="opener" aria-labelledby="optitle">
     <div class="op-body">
-      <p class="op-kick">A CHRIS KELLY PRODUCTION · Opens 23 April 2027 · Shakespeare’s birthday</p>
+      <p class="op-kick">A CHRIS KELLY PRODUCTION · Opens 24 April 2027 · The BCN Studio</p>
       <h1 class="op-title" id="optitle">Selected Works <em>of Shakespeare</em></h1>
       <div class="cd op-cd" id="cd" role="timer" aria-label="Time until curtain"><div><b id="cd-d">–</b><span>Days</span></div><div><b id="cd-h">–</b><span>Hours</span></div><div><b id="cd-m">–</b><span>Minutes</span></div><div><b id="cd-s">–</b><span>Seconds</span></div></div>
-      <p class="op-when"><span class="tbc">TBC</span> UNTIL CURTAIN · <b>${showDate().toLocaleString("en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</b> · Shakespeare’s birthday</p>
+      <p class="op-when">UNTIL CURTAIN · <b>${showDate().toLocaleString("en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</b> · The BCN Studio</p>
       <div class="op-btns"><button type="button" class="btn primary" id="tockin">Who's in? ↓</button><a class="btn" href="#shows">Performance schedule</a>${isOwner?`<button class="btn" id="setdate">Change opening date</button>`:""}</div>
     </div>
   </section>
@@ -2601,9 +2606,10 @@ function pHome(){
     <div class="flyerinfo">
       <div class="kicker">The essentials</div>
       <dl class="facts">
-        <div><dt>Shows <span class="tbc">TBC</span></dt><dd><b>Opening night: Friday 23 April</b>, Shakespeare’s birthday. Then every Thursday, Friday &amp; Saturday to 15 May · ${SHOWS.length} performances<br><span class="meta">${VENUE_TBA.note}</span></dd></div>
+        <div><dt>Shows</dt><dd><b>Opening night: Saturday 24 April</b>, the Sant Jordi weekend. Then every Saturday &amp; Sunday to 9 May · ${SHOWS_CONF.length} performances<br><span class="meta"><span class="tbc">TBC</span> plus 15 &amp; 16 May if the venue confirms a fourth weekend</span><br><span class="meta">${VENUE_TBA.note}</span></dd></div>
+        <div><dt>Tickets</dt><dd><b>${TICKETS.online}</b> online · <b>${TICKETS.door}</b> at the door<br><span class="meta">${TICKETS.run}</span></dd></div>
         <div><dt>Show day</dt><dd>${CALL.map(([t,l])=>`<b>${t}</b> ${l}`).join(" · ")}</dd></div>
-        <div><dt>Tech</dt><dd>${TECH.label} · at the venue</dd></div>
+        <div><dt>Tech</dt><dd>${TECH.label} · rehearsals at the venue</dd></div>
         <div><dt>First call</dt><dd><b>Tuesday 10 November, 13:30</b> · full read-through &amp; first dramaturgy session<br><span class="meta">${VENUES.bcs.name}, ${VENUES.bcs.addr}</span></dd></div>
         <div><dt>Saturday rehearsals <span class="tbc">TBC</span></dt><dd>09:00–11:30 · every Saturday, 7 Nov – 17 Apr<br><span class="meta">${VENUES.albareda.name}, ${VENUES.albareda.addr}</span></dd></div>
         <div><dt>Dramaturgy sessions</dt><dd>Mon–Fri, 15:30–19:30 (2-hour slots, book with your scene partners)<br><span class="meta">${VENUES.bcs.name}, ${VENUES.bcs.addr}</span></dd></div>
@@ -2618,7 +2624,7 @@ function pHome(){
   <a class="btn sm" href="#rehearsals" style="display:inline-block;margin-top:12px">Rehearsal format and every Saturday →</a>
   <h2>Everything <em>else</em></h2>
   <div class="grid explore">
-    ${[["booking","Book Dramaturgy Session","Two hours with Chris, Mon–Fri 15:30–19:30 at Barcelona Code School. Bring your scene partners.","calcheck","#0a0a0a"],["scenes","Scene running order","16 scenes, 3 fights, 7 mosaics, in order.","list","#8cbcff"],["characters","Character breakdowns","Who everyone is, scene by scene.","masks","#c9a6ff"],["approach","Directorial approach","How we work in the room: text, voice, listening and the ensemble.","venn","#f4c75c"],["cast","Cast &amp; crew","Parts offered, acceptances and the crew.","users","#7fe0a0"],["marketing","Marketing","Posters, TikTok and Instagram posts, the ticket.","megaphone","#ffab6e"],["shows","The shows",SHOWS.length+" nights from 23 April, Shakespeare’s birthday, and call times.","ticket","#ff8a8a"],["staging","Staging","Transitions, fights, mosaics and costume.","spot","#f4c75c"]].map(([h,t,d,ic,c])=>`<a class="card link excard" href="#${h}"><span class="exico">${icon(ic,28)}</span><h3>${t}</h3><div class="meta">${d}</div></a>`).join("")}
+    ${[["booking","Book Dramaturgy Session","Two hours with Chris, Mon–Fri 15:30–19:30 at Barcelona Code School. Bring your scene partners.","calcheck","#0a0a0a"],["scenes","Scene running order","16 scenes, 3 fights, 7 mosaics, in order.","list","#8cbcff"],["characters","Character breakdowns","Who everyone is, scene by scene.","masks","#c9a6ff"],["approach","Directorial approach","How we work in the room: text, voice, listening and the ensemble.","venn","#f4c75c"],["cast","Cast &amp; crew","Parts offered, acceptances and the crew.","users","#7fe0a0"],["marketing","Marketing","Posters, TikTok and Instagram posts, the ticket.","megaphone","#ffab6e"],["shows","The shows",SHOWS_CONF.length+" nights from 24 April at The BCN Studio, and call times.","ticket","#ff8a8a"],["staging","Staging","Transitions, fights, mosaics and costume.","spot","#f4c75c"]].map(([h,t,d,ic,c])=>`<a class="card link excard" href="#${h}"><span class="exico">${icon(ic,28)}</span><h3>${t}</h3><div class="meta">${d}</div></a>`).join("")}
   </div>
   ${progressBlock(accepted,booked,zero)}
 `;
@@ -3265,21 +3271,22 @@ function wireMe(){
 /* ---------- Shows ---------- */
 function pShows(){
   const weeks={};SHOWS.forEach(d=>{const x=new Date(d+"T12:00");const m=new Date(x);m.setDate(x.getDate()-((x.getDay()+6)%7));const wk="w"+dkey(m);(weeks[wk]=weeks[wk]||[]).push(d)});
-  return folioHero(`${SHOWS.length} performances · 23 April – 15 May 2027 · Barcelona`,"The Shows",`<p class="ftag">Opening night on Shakespeare’s birthday, then every Thursday, Friday &amp; Saturday. <em>Curtain 20:00.</em></p>`)+`</section>
+  return folioHero(`${SHOWS_CONF.length} performances · 24 April – 9 May 2027 · The BCN Studio`,"The Shows",`<p class="ftag">Opening on the Sant Jordi weekend, then every Saturday &amp; Sunday. <em>Doors 19:30 · Curtain 20:00.</em></p>`)+`</section>
   ${bdayBand()}
   <div class="callrow">${CALL.map(([t,l])=>`<div><b>${t}</b><span>${l}</span></div>`).join("")}</div>
-  <div class="card venue"><div><span class="small">Venue</span><h3>${VENUE_TBA.name}</h3><div class="meta">We're talking to Barcelona theatres now. The dates are built around opening night on 23 April.</div></div><a class="btn sm" href="#pitch">The pitch →</a></div>
-  <div class="card tech"><span class="small">Tech rehearsal</span><h3>${TECH.label}</h3><div class="meta">At the venue, the day before opening night. Exact call time to be confirmed.</div></div>
+  <div class="card venue"><div><span class="small">Venue</span><h3>${VENUE_TBA.name}</h3><div class="meta">C/ d'Elkano 26, 1A, Poble-sec, Barcelona. ${TICKETS.online} online · ${TICKETS.door} at the door · ${TICKETS.run}. Ticket link coming soon.</div></div><a class="btn sm" href="${VENUE_TBA.web}" target="_blank" rel="noopener">The BCN Studio ↗</a></div>
+  ${mapEmbed(VENUES.bcnstudio)}
+  <div class="card tech"><span class="small">Rehearsals at the venue</span><h3>${TECH.label}</h3><div class="meta">Thursday and Friday before opening night, at The BCN Studio.</div></div>
   <div class="share slim" role="note"><div class="shicon" aria-hidden="true">★</div><p><b>Share the show!</b> Post, tag away and take photos at the event. Just don't take photos of people without their consent, and make sure your photos are awesome!</p></div>
-  <p class="tbcline"><span class="tbc">TBC</span> Performance dates to be confirmed</p>
-  ${Object.values(weeks).map((ds,i)=>`<h2 class="wk">Week ${i+1}</h2><div class="showgrid">${ds.map((d,j)=>{const x=new Date(d+"T20:00");const n=SHOWS.indexOf(d)+1;const past=x<new Date();
+  <p class="tbcline"><span class="tbc">TBC</span> Week 4 (15 &amp; 16 May) is still to be confirmed by the venue</p>
+  ${Object.values(weeks).map((ds,i)=>`<h2 class="wk">Week ${i+1}</h2><div class="showgrid">${ds.map((d,j)=>{const x=new Date(d+"T20:00");const n=SHOWS.indexOf(d)+1;const past=x<new Date();const tb=SHOWS_TBC.includes(d);
     return `<article class="show2 ${past?"past":""}${n===1?" bday2":""}"><div class="cal" aria-hidden="true"><span class="calm">${x.toLocaleDateString("en-GB",{month:"short"})}</span><span class="cald">${x.getDate()}</span><span class="calw">${x.toLocaleDateString("en-GB",{weekday:"short"})}</span></div>
-      <div class="showinfo"><p class="ckick">Show ${n} of ${SHOWS.length}${n===1?" · Opening night · Shakespeare’s birthday":""}${n===SHOWS.length?" · Closing night":""}</p><h3>${x.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h3><p class="meta">Arrive 18:00 · Curtain 20:00</p></div></article>`}).join("")}</div>`).join("")}`;
+      <div class="showinfo"><p class="ckick">${tb?`<span class="tbc">TBC</span> `:""}Show ${n} of ${SHOWS.length}${n===1?" · Opening night · Sant Jordi weekend":""}${d===SHOWS_CONF[SHOWS_CONF.length-1]?" · Closing night (unless week 4 is confirmed)":""}${n===SHOWS.length?" · Closing night":""}</p><h3>${x.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h3><p class="meta">Arrive 18:00 · Doors 19:30 · Curtain 20:00</p></div></article>`}).join("")}</div>`).join("")}`;
 }
 /* ---------- Opening night band ---------- */
-function bdayBand(){return `<section class="bday" aria-labelledby="bdayh"><div class="bdate" aria-hidden="true"><span>Fri</span><b>23</b><span>April</span></div>
-  <div><p class="bkick">Opening night · Shakespeare’s birthday</p><h2 id="bdayh">We open on the day the world <em>celebrates Shakespeare.</em></h2>
-  <p class="btxt">23 April is kept as Shakespeare’s birthday, and it is the day he died in 1616. In Barcelona it is also Sant Jordi, when the streets fill with books and roses, and UNESCO marks it as World Book Day. Curtain up at 20:00.</p></div></section>`}
+function bdayBand(){return `<section class="bday" aria-labelledby="bdayh"><div class="bdate" aria-hidden="true"><span>Sat</span><b>24</b><span>April</span></div>
+  <div><p class="bkick">Opening night · The Sant Jordi weekend</p><h2 id="bdayh">We open the weekend the world <em>celebrates Shakespeare.</em></h2>
+  <p class="btxt">23 April is kept as Shakespeare’s birthday, and it is the day he died in 1616. In Barcelona it is also Sant Jordi, when the streets fill with books and roses, and UNESCO marks it as World Book Day. We open the next evening, Saturday 24 April, at The BCN Studio. Curtain up at 20:00.</p></div></section>`}
 /* ---------- Pitch (for theatres) ---------- */
 function pitchDirector(){
   const cred=(k,b,t,hl)=>`<li${hl?' class="hl"':''}><span class="ck">${k}</span><b>${b}</b><span class="cd">${t}</span></li>`;
@@ -3346,17 +3353,17 @@ function pPitch(){
   const d0=new Date(SHOWS[0]+"T20:00"),d1=new Date(SHOWS[SHOWS.length-1]+"T20:00"),fd=d=>d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
   const mail="mailto:chris@chriskelly.it?subject="+encodeURIComponent("Selected Works of Shakespeare: a venue for April 2027");
   const li=(b,t)=>`<li><b>${b}</b><span>${t}</span></li>`;
-  return folioHero("For theatres and programmers","The Pitch",`<p class="ftag"><em>Selected Works of Shakespeare.</em> Love, power, madness and hate in one evening, opening on Shakespeare’s birthday.</p>${langBtn()}`)+`</section>
+  return folioHero("For theatres and programmers","The Pitch",`<p class="ftag"><em>Selected Works of Shakespeare.</em> Love, power, madness and hate in one evening, opening on the Sant Jordi weekend.</p>${langBtn()}`)+`</section>
   ${bdayBand()}
   <section class="flyer">
     <a class="flyerimg" href="#marketing"><img src="${IMG["company-ig"]}" alt="Selected Works of Shakespeare poster: a garland of seven emblems hanging over the company in silhouette" loading="lazy"></a>
     <div class="flyerinfo">
       <div class="kicker">The ask</div>
-      <p class="clede" style="margin-top:8px">We’re looking for a Barcelona theatre for a four-week run of an English-language Shakespeare evening, opening on Friday 23 April 2027.</p>
+      <p class="clede" style="margin-top:8px">An English-language Shakespeare evening, opening at The BCN Studio on Saturday 24 April 2027.</p>
       <dl class="facts">
-        <div><dt>Dates</dt><dd><b>${fd(d0)} – ${fd(d1)} 2027</b><br><span class="meta">Every Thursday, Friday &amp; Saturday · ${SHOWS.length} performances · curtain 20:00</span></dd></div>
+        <div><dt>Dates</dt><dd><b>${fd(d0)} – ${fd(new Date(SHOWS_CONF[SHOWS_CONF.length-1]+"T20:00"))} 2027</b><br><span class="meta">Every Saturday &amp; Sunday · ${SHOWS_CONF.length} performances, plus 15–16 May if confirmed · curtain 20:00</span></dd></div>
         <div><dt>Running time</dt><dd>About ${total} minutes</dd></div>
-        <div><dt>Tech</dt><dd>One day: Thursday 22 April, the day before opening</dd></div>
+        <div><dt>Tech</dt><dd>Thursday 22 and Friday 23 April, 10:00–13:00, at the venue</dd></div>
         <div><dt>Language</dt><dd>English, in Shakespeare’s own words</dd></div>
         <div><dt>Company</dt><dd>${CAST.length} actors, a director and a set team</dd></div>
         <div><dt>Terms</dt><dd>Open to a straight hire or a box-office split</dd></div>
@@ -3385,7 +3392,7 @@ function pPitch(){
   <div class="aud"><div><b>${CAST.length}</b><span>actors, each with their own friends, colleagues and followers</span></div><div><b>×&nbsp;10</b><span>guests each across the run</span></div><div><b>${CAST.length*10}</b><span>tickets before any advertising</span></div><div><b>${SHOWS.length}</b><span>performances to spread them over</span></div></div>
   <p class="meta" style="margin-top:10px">Ticket price and house size we’ll set with you, and we’ll plan sales to fill your house.</p>
   <ul class="docl">
-    ${li("A date the city already celebrates","23 April is Shakespeare’s birthday, Sant Jordi and World Book Day. Opening night comes with its own headline.")}
+    ${li("A date the city already celebrates","23 April is Shakespeare’s birthday, Sant Jordi and World Book Day. Opening night, the next evening, comes with its own headline.")}
     ${li("An audience that’s waiting","Barcelona has a large English-speaking community and very little Shakespeare performed in English.")}
     ${li("A campaign ready to go","Four theme posters, seven play posters and a weekly social plan from January.")}
     ${li("Behind-the-scenes films","A short-form documentary by Diigima Creative Studio: rehearsals, fight choreography and cast interviews for Reels and TikTok.")}
@@ -3403,9 +3410,9 @@ function pPitch(){
   <div class="card pcontact"><img class="pcontactimg" src="headshots/chris-kelly-point.jpg" alt="Chris Kelly pointing at the camera" width="480" height="600" loading="lazy"><div class="pcontacttxt"><span class="small">Let’s talk</span><h3>Chris Kelly, Director</h3><div class="meta">Posters and the full running order now; rehearsal footage from mid-November.</div></div>
     <div class="btns" style="margin:0"><a class="btn primary" href="${mail}">Email Chris</a><a class="btn" href="https://wa.me/34603766507" target="_blank" rel="noopener">WhatsApp +34 603 766 507</a></div></div>`;
 }
-function bdayBandCA(){return `<section class="bday" aria-labelledby="bdayh"><div class="bdate" aria-hidden="true"><span>Dv.</span><b>23</b><span>abril</span></div>
-  <div><p class="bkick">Nit d’estrena · Aniversari de Shakespeare</p><h2 id="bdayh">Estrenem el dia que el món <em>celebra Shakespeare.</em></h2>
-  <p class="btxt">El 23 d’abril se celebra l’aniversari de Shakespeare, i és també el dia que va morir, el 1616. A Barcelona és Sant Jordi, quan els carrers s’omplen de llibres i roses, i la UNESCO el celebra com a Dia Mundial del Llibre. Funció a les 20:00.</p></div></section>`}
+function bdayBandCA(){return `<section class="bday" aria-labelledby="bdayh"><div class="bdate" aria-hidden="true"><span>Ds.</span><b>24</b><span>abril</span></div>
+  <div><p class="bkick">Nit d’estrena · El cap de setmana de Sant Jordi</p><h2 id="bdayh">Estrenem el cap de setmana que el món <em>celebra Shakespeare.</em></h2>
+  <p class="btxt">El 23 d’abril se celebra l’aniversari de Shakespeare, i és també el dia que va morir, el 1616. A Barcelona és Sant Jordi, quan els carrers s’omplen de llibres i roses, i la UNESCO el celebra com a Dia Mundial del Llibre. Estrenem l’endemà, dissabte 24 d’abril, a The BCN Studio. Funció a les 20:00.</p></div></section>`}
 /* ---------- Pitch in Catalan ---------- */
 function pitchDirectorCA(){
   const cred=(k,b,t,hl)=>`<li${hl?' class="hl"':''}><span class="ck">${k}</span><b>${b}</b><span class="cd">${t}</span></li>`;
@@ -3471,17 +3478,17 @@ function pPitchCA(){
   const d0=new Date(SHOWS[0]+"T20:00"),d1=new Date(SHOWS[SHOWS.length-1]+"T20:00"),fd=d=>d.toLocaleDateString("ca-ES",{weekday:"long",day:"numeric",month:"long"});
   const mail="mailto:chris@chriskelly.it?subject="+encodeURIComponent("Selected Works of Shakespeare: un teatre per a l’abril de 2027");
   const li=(b,t)=>`<li><b>${b}</b><span>${t}</span></li>`;
-  return folioHero("Per a teatres i programadors","La proposta",`<p class="ftag"><em>Selected Works of Shakespeare.</em> Amor, poder, bogeria i odi en una sola vetllada, que s’estrena el dia de l’aniversari de Shakespeare.</p>${langBtn()}`)+`</section>
+  return folioHero("Per a teatres i programadors","La proposta",`<p class="ftag"><em>Selected Works of Shakespeare.</em> Amor, poder, bogeria i odi en una sola vetllada, que s’estrena el cap de setmana de Sant Jordi.</p>${langBtn()}`)+`</section>
   ${bdayBandCA()}
   <section class="flyer">
     <a class="flyerimg" href="#marketing"><img src="${IMG["company-ig"]}" alt="Cartell de Selected Works of Shakespeare: una garlanda de set emblemes sobre la silueta de la companyia" loading="lazy"></a>
     <div class="flyerinfo">
       <div class="kicker">El que busquem</div>
-      <p class="clede" style="margin-top:8px">Busquem un teatre a Barcelona per a quatre setmanes de funcions d’una vetllada de Shakespeare en anglès, amb estrena el divendres 23 d’abril de 2027.</p>
+      <p class="clede" style="margin-top:8px">Una vetllada de Shakespeare en anglès, amb estrena a The BCN Studio el dissabte 24 d’abril de 2027.</p>
       <dl class="facts">
-        <div><dt>Dates</dt><dd><b>${fd(d0)} – ${fd(d1)} de 2027</b><br><span class="meta">Cada dijous, divendres i dissabte · ${SHOWS.length} funcions · a les 20:00</span></dd></div>
+        <div><dt>Dates</dt><dd><b>${fd(d0)} – ${fd(new Date(SHOWS_CONF[SHOWS_CONF.length-1]+"T20:00"))} de 2027</b><br><span class="meta">Cada dissabte i diumenge · ${SHOWS_CONF.length} funcions, més el 15 i 16 de maig si es confirmen · a les 20:00</span></dd></div>
         <div><dt>Durada</dt><dd>Uns ${total} minuts</dd></div>
-        <div><dt>Muntatge tècnic</dt><dd>Un dia: dijous 22 d’abril, la vigília de l’estrena</dd></div>
+        <div><dt>Muntatge tècnic</dt><dd>Dijous 22 i divendres 23 d’abril, de 10:00 a 13:00, a la sala</dd></div>
         <div><dt>Idioma</dt><dd>Anglès, amb les paraules del mateix Shakespeare</dd></div>
         <div><dt>Companyia</dt><dd>${CAST.length} intèrprets, un director i un equip d’escenografia</dd></div>
         <div><dt>Condicions</dt><dd>Oberts a un lloguer o a un repartiment de taquilla</dd></div>
@@ -3510,7 +3517,7 @@ function pPitchCA(){
   <div class="aud"><div><b>${CAST.length}</b><span>intèrprets, cadascun amb els seus amics, companys i seguidors</span></div><div><b>×&nbsp;10</b><span>convidats cadascun durant la temporada</span></div><div><b>${CAST.length*10}</b><span>entrades abans de cap publicitat</span></div><div><b>${SHOWS.length}</b><span>funcions per repartir-les</span></div></div>
   <p class="meta" style="margin-top:10px">El preu de l’entrada i l’aforament els fixarem amb vosaltres, i planificarem la venda per omplir la sala.</p>
   <ul class="docl">
-    ${li("Una data que la ciutat ja celebra","El 23 d’abril és l’aniversari de Shakespeare, Sant Jordi i el Dia Mundial del Llibre. L’estrena ja porta el titular incorporat.")}
+    ${li("Una data que la ciutat ja celebra","El 23 d’abril és l’aniversari de Shakespeare, Sant Jordi i el Dia Mundial del Llibre. L’estrena, l’endemà, ja porta el titular incorporat.")}
     ${li("Un públic que espera","Barcelona té una gran comunitat de parla anglesa i molt poc Shakespeare representat en anglès.")}
     ${li("Una campanya a punt","Quatre cartells temàtics, set cartells d’obra i un pla setmanal a les xarxes a partir del gener.")}
     ${li("Vídeos entre bastidors","Un documental en format curt de Diigima Creative Studio: assajos, coreografia de combat i entrevistes a l’elenc per a Reels i TikTok.")}
@@ -3896,7 +3903,7 @@ function pRehearsals(){
     <div class="ryou">${meSelect()}</div>
     ${(()=>{const months={};SAT_ALL.forEach(x=>{const m=new Date(x[0]+"T12:00").toLocaleDateString("en-GB",{month:"long",year:"numeric"});(months[m]=months[m]||[]).push(x)});
       return `<p class="tbcline"><span class="tbc">TBC</span> Saturday dates and plan to be confirmed</p><div class="legend2"><span><i class="satphase mos"></i>Mosaics</span><span><i class="satphase combat"></i>Stage combat</span><span><i class="satphase"></i>Workshop</span><span><i class="satphase scene"></i>Scene work</span><span><i class="satphase run"></i>Run-through</span></div>`+Object.entries(months).map(([m,xs])=>`<h3 class="smonth">${m}</h3><ol class="sched">${xs.map(satRow).join("")}</ol>`).join("")})()}
-    <div class="satafter"><span class="ckick">Then</span> <b>Tech · ${TECH.label}</b> at the venue, the day before opening night on Friday 23 April, Shakespeare’s birthday.</div>
+    <div class="satafter"><span class="ckick">Then</span> <b>Venue rehearsals · ${TECH.label}</b> at The BCN Studio, before opening night on Saturday 24 April.</div>
   </section>
   <section class="rsec" aria-labelledby="r2">
     <div class="rhead"><span class="rnum" aria-hidden="true">2</span><div><p class="ckick">Theory · the school · drop in</p><h2 id="r2">Text sessions at the round table</h2><p class="clede">${VENUES.bcs.name}, ${VENUES.bcs.area} · Mon–Fri, 15:30–17:30 or 17:30–19:30 · first session Tuesday 10 November, 13:30</p></div></div>
@@ -3981,11 +3988,11 @@ function pMarketing(){
     insta:[
       ["Post · open casting workshop","The Open Casting Workshop poster (Instagram size, from the Posters page). Pin it to the top of the grid until 19 December.","🎭 OPEN CASTING WORKSHOP · Selected Works of Shakespeare\n📅 Saturday 19 December · 9:30–12:00 (starts 9:30 sharp)\n📍 Centre Cultural Albareda, C/ Albareda 22–24, Poble-sec\n\nNot a normal audition: a full working session, run like a live rehearsal. We work on the text, the verse and the scenes, on our feet, and everyone takes part. Worth coming even if you don't join the show. Casting is announced after the workshop.\n\nAn English-language theatre piece, 8-show run from April 2027. Casting across Macbeth, Hamlet, A Midsummer Night's Dream, The Taming of the Shrew, Richard III, Coriolanus, As You Like It and Romeo & Juliet. Also looking for an Assistant Producer.\n\nA cast of 12–13: actors play double roles.\n\n👉 Register at shakespeareshow.actor/#vacancies\n⏳ Registration closes Thursday 17 December, 21:30. Places are limited.\n\n#Shakespeare #Barcelona #BarcelonaTheatre #Casting #ActorsBarcelona #EnglishTheatre #OpenCasting #PobleSec"],
       ["Stories · open casting workshop","The Stories-size poster, with a link sticker to shakespeareshow.actor/#vacancies and a countdown sticker to the registration deadline, Thursday 17 December 21:30.","Open casting, Saturday 19 Dec, 9:30 · Albareda, Poble-sec. Register via the link by Thu 17 Dec, 21:30 🎭"],
-      ["Carousel · the four themes","Company poster first, then Love, Power, Madness and Hate. Last slide: dates + ticket link in bio.","Love. Power. Madness. Hate. Selected Works of Shakespeare: opening 23 April, Shakespeare’s birthday, in Barcelona. 🎟️ Link in bio."],
-      ["Reel · 'The Evening'","The scenes shelf scrolling left to right, synced to music; ends on the countdown.","The running order, one volume at a time. Curtain 23 April, Shakespeare’s birthday, 20:00."],
+      ["Carousel · the four themes","Company poster first, then Love, Power, Madness and Hate. Last slide: dates + ticket link in bio.","Love. Power. Madness. Hate. Selected Works of Shakespeare: opening Saturday 24 April, the Sant Jordi weekend, at The BCN Studio, Barcelona. 🎟️ Link in bio."],
+      ["Reel · 'The Evening'","The scenes shelf scrolling left to right, synced to music; ends on the countdown.","The running order, one volume at a time. Curtain Saturday 24 April, 20:00, at The BCN Studio."],
       ["Post · character spotlight","Volume cover + headshot + one line from the scene.","\"Get thee to a nunnery.\" Chrystele Alix is our Ophelia. Hamlet, Act 3 Scene 1."],
       ["Stories · countdown","Countdown sticker to opening night, poll ('Which play are you?'), quiz on quotes.","Daily in show weeks: 'Tonight 20:00', with the venue tagged, with a link sticker."]]};
-  const phases=[["Now – Dec","Build","Open Casting Workshop Sat 19 Dec (post + Stories, register via shakespeareshow.actor/#vacancies by Thu 17 Dec 21:30). Lock cast and crew, photograph headshots, collect actor handles for tagging."],["Early Jan","Tease","4 theme drops, one a week: Love, Power, Madness, Hate. No dates yet. Plant the look."],["Feb","Announce","Company poster + carousel of the 4 themes: opening night on Shakespeare’s birthday. Ticket link live once the venue is confirmed."],["Mar","Reveal","Weekly cast reveals + Saturday BTS from Albareda. Tag actors and venue."],["1–22 Apr","Push","Countdown to Shakespeare’s birthday and Sant Jordi, tech-week content, 'last tickets' Stories, press and partner reposts."],["23 Apr – 15 May","Run","Opening night on 23 April, show-night Stories at 18:00 and 19:45, audience reactions, 'final weekend' push."]];
+  const phases=[["Now – Dec","Build","Open Casting Workshop Sat 19 Dec (post + Stories, register via shakespeareshow.actor/#vacancies by Thu 17 Dec 21:30). Lock cast and crew, photograph headshots, collect actor handles for tagging."],["Early Jan","Tease","4 theme drops, one a week: Love, Power, Madness, Hate. No dates yet. Plant the look."],["Feb","Announce","Company poster + carousel of the 4 themes: opening night Saturday 24 April at The BCN Studio. Ticket link live once The BCN Studio's event page is up."],["Mar","Reveal","Weekly cast reveals + Saturday BTS from Albareda. Tag actors and venue."],["1–22 Apr","Push","Countdown to Shakespeare’s birthday and Sant Jordi, tech-week content, 'last tickets' Stories, press and partner reposts."],["24 Apr – 9 May","Run","Opening night on 24 April (plus 15–16 May if confirmed), show-night Stories at 18:00 and 19:45, audience reactions, 'final weekend' push."]];
   return folioHero("Posters · social · ticket","Marketing",`<p class="sub">One look across the site, the posters and the ticket: the original emblems and colours, set in the site's type.</p>`)+`</section>
   <section class="cost doc" aria-labelledby="doch"><div class="costhead"><h2 id="doch">Short-form content</h2><span class="ctag" style="--c:#c9a6ff">Documentary</span></div>
     <p class="clede">A behind-the-scenes documentary filmed by <a href="https://diigima.es/" target="_blank" rel="noopener">Diigima Creative Studio ↗</a>, a Barcelona audio-visual studio, cut into shorts for Instagram Reels and TikTok.</p>
@@ -4020,7 +4027,7 @@ function pMarketing(){
   <h2>The <em>ticket</em></h2>
   <div class="card"><img src="${IMG.ticket}" data-full="${IMG_FULL.ticket}" data-dl="selected-works-of-shakespeare-ticket.jpg" alt="Ticket design" tabindex="0" role="button" aria-label="Open the ticket full size" style="width:100%;display:block" loading="lazy">
     <div class="btns"><a class="btn sm" href="${IMG_FULL.ticket}" download="selected-works-of-shakespeare-ticket.jpg">Download ticket</a></div>
-    <dl class="facts" style="margin-top:12px"><div><dt>Venue</dt><dd>${VENUE_TBA.note}</dd></div><div><dt>Times</dt><dd>Doors 19:30 · Curtain 20:00</dd></div><div><dt>Price</dt><dd class="meta">To be confirmed</dd></div><div><dt>Sales link</dt><dd class="meta">To be confirmed with the venue</dd></div></dl></div>
+    <dl class="facts" style="margin-top:12px"><div><dt>Venue</dt><dd>${VENUE_TBA.note}</dd></div><div><dt>Times</dt><dd>Doors 19:30 · Curtain 20:00</dd></div><div><dt>Price</dt><dd>${TICKETS.online} online · ${TICKETS.door} at the door</dd></div><div><dt>Sales link</dt><dd class="meta">Coming from The BCN Studio (Rebeca sets up the event page)</dd></div></dl></div>
   ${notesBlock("marketing-notes","Marketing notes","Handles, ticket links and posting schedule notes go here.")}`;
 }
 /* ---------- Staging hub ---------- */
