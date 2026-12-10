@@ -333,6 +333,14 @@ def poster(p, W, H):
         if y < limit: break
     return "".join(art + out + foot + [f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".12"/></svg>'])
 
+def _venue_logo(h=110):
+    pth = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "logos", "bcn-studio.png")
+    if not os.path.exists(pth): return None
+    from PIL import Image
+    w, hh = Image.open(pth).size
+    return (round(w * h / hh), h, base64.b64encode(open(pth, "rb").read()).decode())
+VENUE_LOGO = _venue_logo()
+
 def ticket():
     W, H = 1600, 620
     bg = "#D8432A"
@@ -347,6 +355,7 @@ def ticket():
          f'<text x="66" y="310" font-family="Tight" font-weight="600" font-size="104" letter-spacing="-4.6" fill="{INK}" fill-opacity=".55">of Shakespeare</text>']
     s += [f'<text x="72" y="500" font-family="Inter" font-weight="600" font-size="30" fill="{WHITE}">The BCN Studio · Poble-sec, Barcelona</text>',
          f'<text x="72" y="548" font-family="Inter" font-weight="500" font-size="24" fill="{GREY}">Date ________  ·  Doors 19:30  ·  Curtain 20:00</text>',
+         (lambda L: f'<image x="{1140-L[0]}" y="{455}" width="{L[0]}" height="{L[1]}" href="data:image/png;base64,{L[2]}"/>' if L else '')(VENUE_LOGO),
          f'<line x1="1180" y1="40" x2="1180" y2="580" stroke="{INK}" stroke-width="4" stroke-dasharray="14 12"/>',
          f'<rect x="1180" y="0" width="420" height="620" fill="{INK}"/>',
          f'<text x="1236" y="120" font-family="Inter" font-weight="600" font-size="28" fill="{GREY}">Admit one</text>',
