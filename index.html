@@ -2333,7 +2333,7 @@ const SAT_ALL=[
  ["2026-11-28","Hamlet: Hamlet, Laertes & Ophelia","Into the Gravedigger scene (Hamlet 5.1)","Scene work"],
  ["2026-12-05","Ophelia's water","Ophelia's water · Ophelia sees her father","Mosaics"],
  ["2026-12-12","Stage combat","Stage combat","Stage combat"],
- ["2026-12-19","Character physicality","Animals","Workshop"],
+ ["2026-12-19","Open Casting Workshop: the text and the verse","The scenes, on our feet","Casting workshop"],
  ["2026-12-26",null,null,"Break","No rehearsal · Christmas"],
  ["2027-01-02",null,null,"Break","No rehearsal · New Year"],
  ["2027-01-09","Blocking: Macbeth · Hamlet","Blocking: Midsummer","Scene work"],
@@ -2352,8 +2352,8 @@ const SAT_ALL=[
  ["2027-04-10","Full run-through 2","Notes","Run-through"],
  ["2027-04-17","Full run-through 3","Director's notes","Run-through"]];
 /* One-off Saturdays away from Albareda, or at different times */
-const SAT_AT={"2026-11-28":{v:"bcs",from:"09:30",to:"12:00",slots:["09:45","10:45"],where:"Ground floor, black door"}};
-const satAt=d=>{const o=SAT_AT[d]||{};return{venue:VENUES[o.v||"albareda"],from:o.from||"09:00",to:o.to||"11:30",slots:o.slots||["09:15","10:30"],where:o.where||"",moved:!!SAT_AT[d]}};
+const SAT_AT={"2026-11-28":{v:"bcs",from:"09:30",to:"12:00",slots:["09:45","10:45"],where:"Ground floor, black door"},"2026-12-19":{from:"09:30",to:"12:00",slots:["09:30","10:45"],what:"Open Casting Workshop",note:"No regular rehearsal this week."}};
+const satAt=d=>{const o=SAT_AT[d]||{};return{venue:VENUES[o.v||"albareda"],from:o.from||"09:00",to:o.to||"11:30",slots:o.slots||["09:15","10:30"],where:o.where||"",moved:!!o.v&&o.v!=="albareda",changed:!!SAT_AT[d],what:o.what||"Company rehearsal",note:o.note||""}};
 const SATURDAYS=SAT_ALL.filter(x=>x[1]).map(x=>x[0]);
 const FIRST={date:"2026-11-10",time:"13:30",what:"Full read-through & first dramaturgy session"};
 const TECH={date:"2027-04-22",label:"Thu 22 & Fri 23 April 2027 · 10:00–13:00"};
@@ -2629,7 +2629,7 @@ function pHome(){
     </div>
   </section>
   <div id="checkin">${checkIn()}</div>
-  <h2>This <em>Saturday</em></h2>${(()=>{const a=satAt(nextSat);return `<p class="sub">Company rehearsal at <a href="${a.venue.map}" target="_blank" rel="noopener"><b>${a.venue.name}</b></a>${a.moved?`, ${esc(a.venue.addr)}${a.where?" · "+esc(a.where):""}`:""}, ${a.from}–${a.to}.${a.moved?" <b>Change of venue this week.</b>":""}</p>`})()}
+  <h2>This <em>Saturday</em></h2>${(()=>{const a=satAt(nextSat);return `<p class="sub">${esc(a.what)} at <a href="${a.venue.map}" target="_blank" rel="noopener"><b>${a.venue.name}</b></a>${a.moved?`, ${esc(a.venue.addr)}${a.where?" · "+esc(a.where):""}`:""}, ${a.from}–${a.to}.${a.moved?" <b>Change of venue this week.</b>":""}${a.note?" <b>"+esc(a.note)+"</b>":""}</p>`})()}
   ${meSelect()}
   <div class="satgrid2 one">${satCard(nextSat,true)}</div>
   <a class="btn sm" href="#rehearsals" style="display:inline-block;margin-top:12px">Rehearsal format and every Saturday →</a>
@@ -2710,7 +2710,7 @@ function satRow(x){const [date,a,b,ph,note]=x,d=new Date(date+"T09:00");
   const nextUp=date===(SATURDAYS.find(z=>new Date(z+"T11:30")>new Date())||"");
   return `<li class="srow ${past?"past":""} ${nextUp?"next":""}">${cal}
     <div class="srmain"><p class="ckick">Saturday ${idx} of ${SATURDAYS.length}${nextUp?" · Next up":""} <span class="satphase ${phaseCls(ph)}">${esc(ph)}</span></p>
-      ${(()=>{const t=satAt(date);return (t.moved?`<p class="satwhere"><b>At ${esc(t.venue.name)}</b> · ${esc(t.venue.addr)}${t.where?" · "+esc(t.where):""} · ${t.from}–${t.to}</p>`:"")+`<ol class="srplan"><li><b>${t.slots[0]}</b> ${esc(a)}</li><li><b>${t.slots[1]}</b> ${esc(b)}</li></ol>`})()}
+      ${(()=>{const t=satAt(date);return (t.changed?`<p class="satwhere"><b>At ${esc(t.venue.name)}</b> · ${esc(t.venue.addr)}${t.where?" · "+esc(t.where):""} · ${t.from}–${t.to}</p>`:"")+`<ol class="srplan"><li><b>${t.slots[0]}</b> ${esc(a)}</li><li><b>${t.slots[1]}</b> ${esc(b)}</li></ol>`})()}
 </div></li>`;
 }
 function icsFirst(){const t="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//The Passion of Shakespeare//EN\r\nBEGIN:VEVENT\r\nUID:first-call-2026@shakespeareshow.actor\r\nDTSTAMP:20261101T120000Z\r\nDTSTART;TZID=Europe/Madrid:20261110T133000\r\nDTEND;TZID=Europe/Madrid:20261110T153000\r\nSUMMARY:The Passion of Shakespeare: full read-through & first dramaturgy session\r\nLOCATION:Barcelona Code School\\, Carrer de París 157\\, 08036 Barcelona\r\nDESCRIPTION:Rehearsals officially start. https://shakespeareshow.actor/\r\nEND:VEVENT\r\nEND:VCALENDAR";return "data:text/calendar;charset=utf-8,"+encodeURIComponent(t)}
@@ -2729,7 +2729,7 @@ function satCard(date,big){
   const nextUp=date===(SATURDAYS.find(x=>new Date(x+"T11:30")>new Date())||"");
   return `<article class="satc ${past?"past":""} ${nextUp?"next":""} ${big?"big":""}">
     <div class="sathead"><div><p class="ckick">Saturday ${idx} of ${SATURDAYS.length}${nextUp?" · Next up":""}</p><h3>${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h3></div><span class="satphase ${phaseCls(plan[2])}">${esc(plan[2]||"")}</span></div>
-    ${(()=>{const a=satAt(date);return (a.moved?`<p class="satwhere"><b>At ${esc(a.venue.name)}</b> · ${esc(a.venue.addr)}${a.where?" · "+esc(a.where):""} · ${a.from}–${a.to}</p>`:"")+`<ol class="satplan"><li><b>${a.slots[0]}</b><span>${esc(plan[0]||"")}</span></li><li><b>${a.slots[1]}</b><span>${esc(plan[1]||"")}</span></li></ol>`})()}
+    ${(()=>{const a=satAt(date);return (a.changed?`<p class="satwhere"><b>At ${esc(a.venue.name)}</b> · ${esc(a.venue.addr)}${a.where?" · "+esc(a.where):""} · ${a.from}–${a.to}</p>`:"")+`<ol class="satplan"><li><b>${a.slots[0]}</b><span>${esc(plan[0]||"")}</span></li><li><b>${a.slots[1]}</b><span>${esc(plan[1]||"")}</span></li></ol>`})()}
   </article>`;
 }
 function wireAttend(root){
@@ -3805,7 +3805,7 @@ const TD_SEED=[
  ["ws-announce","Casting workshop","Announce the workshop: actor groups, drama schools, expat theatre networks, cast shares","2026-12-01"],
  ["ws-plan","Casting workshop","Plan the day: warm-up, verse session, audition sides from the locked script","2026-12-08"],
  ["ws-help","Casting workshop","Get a helper for the day (Jessica?)","2026-12-08"],
- ["ws-day","Casting workshop","Run the casting workshop","2026-12-12"],
+ ["ws-day","Casting workshop","Run the casting workshop","2026-12-19"],
  ["offers","Offers & sign-off","Send offers with a reply-by date; keep backups","2026-12-18"],
  ["site-cast","Offers & sign-off","Every new actor on the site and Accepted","2026-12-31"],
  ["agreements","Offers & sign-off","One-page cast agreement: commitment, dates, charity, no recording","2026-12-31"],
