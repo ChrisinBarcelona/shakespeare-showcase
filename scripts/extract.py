@@ -134,6 +134,12 @@ LINE_CUTS = [
     ('mnd21', 'I know a bank where the wild thyme blows,', 'Take thou some of it, and seek through this grove.'),
     ('mnd21', 'Effect it with some care, that he may prove', 'And look thou meet me ere the first cock crow.'),
     ('mnd32', 'This falls out better than I could devise.', 'This falls out better than I could devise.'),
+    # Midsummer 3.2 (Dec 2026): Hermia enters straight on "Thou art not by mine eye, Lysander, found"
+    # (dark night and the ear go); Lysander answers her with "Why seek'st thou me?" (the fiery oes go);
+    # Helena's "Injurious Hermia" loses the schooldays, the double cherry and the heraldry
+    ('mnd32', 'Dark night, that from the eye his function takes,', 'It pays the hearing double recompense.'),
+    ('mnd32', 'Lysander’s love, that would not let him bide,', 'Than all yon fiery oes and eyes of light.'),
+    ('mnd32', 'All schooldays’ friendship, childhood innocence?', 'Due but to one, and crownèd with one crest.'),
     # Macbeth 5.5 ends on "Signifying nothing."; the Messenger's entrance goes with the report
     ('mac55', '[Enter a Messenger.]', 'Thou com’st to use thy tongue: thy story quickly.'),
     # Romeo 1.3: the Nurse's toddler story goes, and with it the Lammastide count-up. She keeps
@@ -253,6 +259,13 @@ RANGE_FROM = [('ham45', 'The rabble call him', 'How cheerfully on the false trai
               # Hamlet 1.3: Polonius' precepts and the leave-taking go; he enters and stays silent
               # until "What is 't, Ophelia, he hath said to you?"
               ('ham13', 'Yet here, Laertes?', 'The time invests you.'),
+              # Midsummer 3.2 (Dec 2026): "Away, you Ethiop!" and Demetrius's taunt go, so Hermia's grip
+              # runs straight into "Hang off, thou cat"
+              ('mnd32', 'Away, you Ethiop!', '[, to Hermia]'),
+              # Midsummer 3.2 (Dec 2026): "Do you not jest?" is answered by Lysander's "Ay, by my life" —
+              # Helena's "Yes, sooth", the bond exchange, "Should I hurt her" and Hermia's "greater harm
+              # than hate" go
+              ('mnd32', 'Yes, sooth, and so do you.', 'What, can you do me greater harm than hate?'),
               # Romeo 5.3: the watch, the Prince and the Friar's recap are reference only
               ('rom53', 'This is the place, there where the torch doth burn.')]
 # Stage directions reworded for our staging: (scene, Folger wording, our wording)
@@ -392,9 +405,9 @@ for k, (f, a, s, loc, start, end) in WANT.items():
             j = next(j for j, it in enumerate(items) if it.get('l') and start in '\n'.join(it['l']))
             it = items[j]
             text = '\n'.join(it['l'])
-            a = text.index(start)
-            b = text.index(end, a) + len(end)
-            head, mid, tail = text[:a].strip(), text[a:b].strip(), text[b:].strip()
+            i0 = text.index(start)  # not "a": that is the act number, still needed below
+            i1 = text.index(end, i0) + len(end)
+            head, mid, tail = text[:i0].strip(), text[i0:i1].strip(), text[i1:].strip()
             parts = []
             if head:
                 parts.append(dict(it, l=head.split('\n')))
