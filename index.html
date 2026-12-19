@@ -2571,7 +2571,7 @@ function route(){
   const base=h.startsWith("scene-")?"scenes":h.startsWith("character-")?"characters":h.startsWith("script-")?"scripts":["transitions","fights","mosaics","costume"].includes(h)?"staging":h==="mybookings"?"me":h;
   if(VENUE){const nu=$("navuser");if(nu)nu.innerHTML=""}
   if(VENUE)$("nav").innerHTML=VENUE_PAGES.map(([k,l])=>`<a href="#${k}" class="${k===base?"on":""}" ${k===base?'aria-current="page"':""}>${LANG==="ca"?VENUE_PAGES_CA[k]:l}</a>`).join("")+`<a href="mailto:chris@chriskelly.it?subject=${encodeURIComponent("The Passion of Shakespeare: a venue for April 2027")}" class="navcta">${LANG==="ca"?"Escriu a Chris":"Email Chris"}</a>`;
-  else $("nav").innerHTML=PAGES.filter(([k])=>k!=="me"&&((k!=="venues"&&k!=="openday"&&k!=="todo"&&k!=="emails")||isOwner)).map(([k,l])=>`<a href="#${k}" class="${k===base?"on":""}" ${k===base?'aria-current="page"':""}>${l}</a>`).join("");
+  else $("nav").innerHTML=PAGES.filter(([k])=>k!=="me"&&((k!=="venues"&&k!=="todo"&&k!=="emails")||isOwner)).map(([k,l])=>`<a href="#${k}" class="${k===base?"on":""}" ${k===base?'aria-current="page"':""}>${l}</a>`).join("");
   renderNavUser(base);
   document.body.classList.remove("menuopen");$("menubtn").setAttribute("aria-expanded","false");
   const lbl=((VENUE?VENUE_PAGES:PAGES).find(([k])=>k===base)||[,base==="plays"?"Play by play":"Home"])[1];document.title=`${lbl} · The Passion of Shakespeare`;
@@ -3575,7 +3575,7 @@ function renderNavUser(base){const nu=$("navuser");if(!nu)return;
   const av=src?`<img src="${esc(src)}" alt="" width="32" height="32">`:`<span aria-hidden="true">${esc(initials(me))}</span>`;
   nu.innerHTML=`<button type="button" class="navav${base==="me"?" on":""}" id="navav" aria-haspopup="menu" aria-expanded="false" aria-controls="navmenu" aria-label="${esc(me)}: profile menu"><span class="avc">${av}</span><span class="avn">${esc(me.split(" ")[0])}</span><svg class="avch" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="navmenu" id="navmenu" role="menu" hidden><div class="nmhead"><span class="avc lg">${av}</span><div><b>${esc(me)}</b><span>${esc(role)}</span></div></div>
-    <a role="menuitem" href="#me">My profile</a>${CAST.includes(me)?`<a role="menuitem" href="#mybookings">My bookings</a>`:""}${isOwner?`<a role="menuitem" href="#venues">Venues</a><a role="menuitem" href="#openday">Open Day</a><a role="menuitem" href="#todo">To do</a>`:""}<a role="menuitem" href="#signout" class="nmout">Log out</a></div>`;
+    <a role="menuitem" href="#me">My profile</a>${CAST.includes(me)?`<a role="menuitem" href="#mybookings">My bookings</a>`:""}<a role="menuitem" href="#openday">Open Day</a>${isOwner?`<a role="menuitem" href="#venues">Venues</a><a role="menuitem" href="#todo">To do</a>`:""}<a role="menuitem" href="#signout" class="nmout">Log out</a></div>`;
   const b=$("navav"),m=$("navmenu");
   const close=()=>{m.hidden=true;b.setAttribute("aria-expanded","false")};
   b.onclick=e=>{e.stopPropagation();const open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){const f=m.querySelector("a");if(f)f.focus()}};
@@ -3889,7 +3889,7 @@ function wireTodo(v){
   v.querySelectorAll("[data-tde]").forEach(b=>b.onclick=()=>editTodo(b.dataset.tde));
   const a=$("tdadd");if(a)a.onclick=()=>editTodo("");
 }
-/* ---------- Open Day Materials (director only). Attendees' names live in the private 'todos' collection, never in this file. ---------- */
+/* ---------- Open Day Materials (open to everyone). Attendees' names live in the database, never in this file. ---------- */
 const OD_KEY="openday-20261219",OD_DATE="2026-12-19";
 const OD_STEPS=[["hello", "09:30", "09:35", "Intro: hello", "Welcome everyone, tick people in, say how the morning works.", "od-people"], ["singers", "09:35", "09:37", "Any singers?", "You need one for the Duke scene.", ""], ["names", "09:37", "09:42", "Name game", "", ""], ["animals", "09:42", "09:50", "Animals (human zoo)", "", ""], ["enya", "09:50", "09:55", "Enya song", "Have it ready on your phone.", ""], ["verse", "09:55", "10:00", "Verse, blank verse, prose", "Three definitions, one example each.", "od-verse"], ["read", "10:00", "10:20", "Horrible first read", "One speech each, read cold. It's supposed to be horrible. About a minute each, no notes.", "od-speeches"], ["groups", "10:20", "10:25", "Separate into groups", "Macbeth 7 · Midsummer 2 · Shrew 1 · Valentine 1 · Scorpions 2 · Duke 2", "od-scenes"], ["scenes1", "10:25", "10:45", "Scenes: the modern version", "Every group improvises its modern version at the same time. You go round them.", "od-scenes"], ["games", "10:45", "10:55", "Games", "Everyone together. About three minutes each.", "od-games"], ["scenes2", "10:55", "11:26", "Back to scenes: Shakespeare's words", "Each group plays its scene for the room, in the order below.", "od-scenes"], ["bye", "11:26", "11:30", "Thank you and goodbye", "Tell them when they'll hear from you.", ""]];
 const OD_GAMES=[["Wake everyone up with magic", "Everyone lies down, asleep. One person has to wake them one at a time, with a spell. A sound, a gesture or a word, but a different one for each sleeper.", "Leads into: Puck's spell, the Witches"], ["Pay your respects to the dead", "One person lies still. One at a time, the others come up, say or do one thing, and leave. Nobody explains who they were to the dead person. The room works it out.", "Leads into: Lady Anne, Laertes, Macbeth's “Tomorrow”"], ["Decide between two roads", "Pick two corners of the room: two roads, and you can only take one. Walk towards one, change your mind, walk towards the other. You have to choose by the end.", "Leads into: Valentine, Edgar, Macbeth in Scorpions"]];
@@ -3901,14 +3901,16 @@ const odOpen=new Set();let odTimer=null;
 function odLocal(){try{return JSON.parse(localStorage.getItem("ss_openday")||"null")}catch(_){return null}}
 function odKeep(d,dirty){try{localStorage.setItem("ss_openday",JSON.stringify({d,dirty}))}catch(_){}}
 /* the saved copy on this device wins only while it holds ticks that never reached the server */
-function odState(){const l=odLocal(),s=todos[OD_KEY];if(l&&l.d&&(l.dirty||!s))return l.d;return s||{}}
+function odState(){const l=odLocal(),s=todos[OD_KEY];if(!isOwner){const d=(l&&l.d)||{};return{here:d.here||{},steps:d.steps||{}}}if(l&&l.d&&(l.dirty||!s))return{...(s||{}),...l.d};return s||{}}
 let odBusy=false,odAgain=false;
 /* one save at a time, always of the newest state, so quick ticking can't lose or reorder anything */
-async function odSave(patch){const d={...odState(),...patch};odKeep(d,true);todos={...todos,[OD_KEY]:d};odPaint();if(odBusy){odAgain=true;return}
+async function odSave(patch){const d={...odState(),...patch};odKeep(d,true);if(!isOwner){odPaint();return}todos={...todos,[OD_KEY]:d};odPaint();if(odBusy){odAgain=true;return}
   odBusy=true;let ok;do{odAgain=false;const x=odState();ok=await saveTodo(OD_KEY,x)}while(odAgain&&ok);odBusy=false;if(ok)odKeep(odState(),false)}
 const odMin=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
 function odNow(){if(oToday()!==OD_DATE)return null;const n=new Date(),m=n.getHours()*60+n.getMinutes();const s=OD_STEPS.find(x=>m>=odMin(x[1])&&m<odMin(x[2]));return s?s[0]:null}
-function odCounts(){const s=odState(),P=s.people||[],h=s.here||{};const y=P.filter(p=>h[p.id]==="y").length,n=P.filter(p=>h[p.id]==="n").length;return{y,n,w:P.length-y-n}}
+/* open to everyone: first name and initial only. Full names and shared ticks need the director code; without it, ticks stay on this device */
+function odPeople(){const s=odState();if(isOwner&&s.people)return s.people;const o=content["openday-names"];return(o&&o.people)||[]}
+function odCounts(){const s=odState(),P=odPeople(),h=s.here||{};const y=P.filter(p=>h[p.id]==="y").length,n=P.filter(p=>h[p.id]==="n").length;return{y,n,w:P.length-y-n}}
 function odPaint(){const v=$("view");if(!v||!v.querySelector("#od-people"))return;const s=odState(),h=s.here||{},st=s.steps||{},c=odCounts();
   [["odcy",c.y],["odcn",c.n],["odcw",c.w]].forEach(([i,n])=>{const e=$(i);if(e)e.textContent=n});
   v.querySelectorAll("[data-odp]").forEach(b=>{const on=h[b.dataset.odp]===b.dataset.odv;b.setAttribute("aria-pressed",String(on));b.classList.toggle(b.dataset.odv==="y"?"on-go":"on-no",on)});
@@ -3916,15 +3918,14 @@ function odPaint(){const v=$("view");if(!v||!v.querySelector("#od-people"))retur
 const odBrief=b=>b.map(([w,t])=>`<p><b>${esc(w)}</b>${esc(t)}</p>`).join("");
 const odDet=(id,head,body)=>`<details class="odd" data-odd="${id}"${odOpen.has(id)?" open":""}><summary>${head}</summary><div class="odbody">${body}</div></details>`;
 function pOpenDay(){
-  if(!isOwner)return folioHero("Director only","Open Day",`<p class="ftag">This page is just for the director. Unlock it in <a href="#me">My panel</a> with the director code.</p>`)+`</section>`;
-  ensureTodo();
-  const s=odState(),P=s.people||[],rd=s.readers||{},c=odCounts();let n=0;
+  if(isOwner)ensureTodo();
+  const s=odState(),P=odPeople(),rd=s.readers||{},c=odCounts();let n=0;
   const jump=[["od-people","Attendees"],["od-service","Order of service"],["od-scenes","Scenes"],["od-games","Games"],["od-speeches","Speeches"],["od-verse","Verse and prose"],["od-notes","Notes"]];
   const scene=x=>odDet("sc-"+x.k,`<span class="odn">${x.spare?"+":++n}</span><span class="odh"><b>${esc(x.t)}</b><small>${esc(x.ref)} · ${esc(x.need)}${x.mins?` · ${x.mins} min`:" · spare, if there's time"}</small></span>`,
-    (x.draft?`<p class="odwarn">New: your files had no modern version for this scene, so this one is a draft. Check it before you use it.</p>`:"")
+    (x.draft&&isOwner?`<p class="odwarn">New: your files had no modern version for this scene, so this one is a draft. Check it before you use it.</p>`:"")
     +(x.v||[]).map(([t,b])=>`<h4>${esc(t)}</h4>${odBrief(b)}`).join("")+(x.v?`<h4>Both versions</h4>`:"")+odBrief(x.b)
     +`<div class="odl">${x.script?`<a class="btn sm" href="#script-${x.script}">Open the script</a>`:""}${x.speech?`<button type="button" class="btn sm" data-odgo="sp-${x.speech}">Go to the speech</button>`:""}</div>`);
-  return folioHero("Director only","Open Day Materials",`<p class="ftag">Saturday 19 December, 9:30 to 11:30. <em>Only you can see this page.</em></p>`)+`</section>
+  return folioHero("Open Casting Workshop","Open Day Materials",`<p class="ftag">Saturday 19 December, 9:30 to 11:30. <em>The scenes, the games and the speeches.</em></p>`)+`</section>
   <nav class="odjump" aria-label="On this page">${jump.map(([i,l])=>`<button type="button" class="btn sm" data-jumpid="${i}">${l}</button>`).join("")}</nav>
   <section class="tdsec" id="od-people"><h2>Attendees</h2>
     <div class="aud vstats odstats"><div class="vyes"><b id="odcy">${c.y}</b><span>here</span></div><div class="vdueT"><b id="odcn">${c.n}</b><span>not here</span></div><div><b id="odcw">${c.w}</b><span>to tick</span></div></div>
@@ -3934,7 +3935,7 @@ function pOpenDay(){
   <section class="tdsec" id="od-games"><h2>Games</h2>${OD_GAMES.map(([t,d,l],i)=>`<div class="mecard odg"><h3>${i+1}. ${esc(t)}</h3><p>${esc(d)}</p><p class="tdm">${esc(l)}</p></div>`).join("")}</section>
   <section class="tdsec" id="od-speeches"><h2>Sonnets and speeches</h2><p class="clede">The game is “give it away”: every line is for somebody else in the room.</p>${OD_SPEECHES.map(x=>odDet("sp-"+x.k,`<span class="odh"><b>${esc(x.who)}${rd[x.k]?` <i>${esc(rd[x.k])}</i>`:""}</b><small>${esc(x.t)} · ${esc(x.ref)} · ${esc(x.form)}</small></span>`,`<div class="odtext${x.form==="Prose"?" prose":""}">${x.form==="Prose"?`<p>${esc(x.l.join(" "))}</p>`:x.l.map(l=>{const m=l.match(/^(FIRST|SECOND|THIRD|ALL): (.*)$/);return l[0]==="["?`<p class="dir">${esc(l)}</p>`:m?`<p class="sp"><b>${m[1]}</b>${esc(m[2])}</p>`:`<p>${esc(l)}</p>`}).join("")}</div>`)).join("")}</section>
   <section class="tdsec" id="od-verse"><h2>Verse, blank verse, prose</h2>${OD_VERSE.map(([t,d,q,w])=>`<div class="mecard odg"><h3>${t}</h3><p>${esc(d)}</p><blockquote>${esc(q)}<cite>${esc(w)}</cite></blockquote></div>`).join("")}</section>
-  <section class="tdsec" id="od-notes"><h2>Your notes</h2>
+  <section class="tdsec" id="od-notes"><h2>Notes</h2>
     ${odDet("nt-act","<span class=\"odh\"><b>For everyone</b></span>",`<p>Always have an attitude, something you want to do.</p><p>Most bad acting comes from a lack of understanding.</p>`)}
     ${odDet("nt-spell","<span class=\"odh\"><b>Macbeth: spells and the power of words</b></span>",`<p>Macbeth is caught in internal conflict. His thought leapt to murder almost immediately. He believes in the power of prophecy. Banquo doesn't.</p><p>The witches believe their words change reality. Everyday words do it too:</p><ul><li>“I promise” creates an obligation.</li><li>“I apologise” alters a relationship.</li><li>“I name you…” gives someone a new status.</li></ul><p>Spelling: to make spells. Evocation: to evoke. Incantation: to sing, because singing makes a mood.</p><p>But words only hold power if the hearer understands them, sees the intent and lets them in. The hearer has to believe them too.</p>`)}</section>`}
 function wireOpenDay(v){

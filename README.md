@@ -38,4 +38,4 @@ Accepting parts and roles, bookings, attendance and director's notes are saved i
 
 The director-only **To do** page (`#todo`) saves to the `todos` collection through the director code; run `supabase/todos-private.sql` once so the list is hidden from everyone else. Everyone picks their name in My panel; editing notes and settings needs the director code.
 
-The director-only **Open Day** page (`#openday`) holds everything for the workshop on 19 December 2026. The attendees' names and ticks are kept in the private `todos` collection (id `openday-20261219`), not in this repo.
+The **Open Day** page (`#openday`) holds everything for the workshop on 19 December 2026 and is open to everyone. Visitors see attendees as first name and initial (`content` / `openday-names`) and their ticks stay on their own device. Full names and shared ticks need the director code (`todos` / `openday-20261219`). No names are kept in this repo.
