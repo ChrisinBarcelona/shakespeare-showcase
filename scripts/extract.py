@@ -116,7 +116,7 @@ LINE_CUTS = [
     ('mac13', 'In which addition, hail, most worthy thane,', 'For it is thine.'),
     ('ham13', 'Marry, well bethought.', 'As it behooves my daughter and your honor.'),
     ('ham13', 'These blazes, daughter,', 'Than may be given you.'),
-    ('mnd21', 'Swifter than the moon’s sphere.', 'Our queen and all her elves come here anon.'),
+    ('mnd21', 'Swifter than the moon’s sphere.', 'And hang a pearl in every cowslip’s ear.'),
     ('mnd21', 'She never had so sweet a changeling.', 'Crowns him with flowers and makes him all her joy.'),
     ('mnd21', 'But they do square, that all their elves for fear', 'Creep into acorn cups and hide them there.'),
     ('mnd21', 'Are not you he\nThat frights', 'and they shall have good luck.'),
