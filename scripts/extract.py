@@ -268,6 +268,19 @@ RANGE_FROM = [('ham45', 'The rabble call him', 'How cheerfully on the false trai
               ('mnd32', 'Yes, sooth, and so do you.', 'What, can you do me greater harm than hate?'),
               # Romeo 5.3: the watch, the Prince and the Friar's recap are reference only
               ('rom53', 'This is the place, there where the torch doth burn.')]
+# Our names for Folger's speakers, per scene (Chris, Dec 2026): the Fairy of "Over hill,
+# over dale" is Mustardseed, and Robin is Puck. The verse itself keeps Folger's words.
+RELABEL = [
+    ('mnd21', 'ROBIN', 'PUCK'),
+    ('mnd21', 'FAIRY', 'MUSTARDSEED'),
+]
+RELABEL_DIRECTIONS = [
+    ('mnd21', 'Enter a Fairy at one door and Robin Goodfellow at another.',
+     'Enter Mustardseed at one door and Puck at another.'),
+    ('mnd21', '[Enter Robin.]', '[Enter Puck.]'),
+    ('mnd21', '[Robin gives him the flower.]', '[Puck gives him the flower.]'),
+    ('mnd21', '[He gives Robin part of the flower.]', '[He gives Puck part of the flower.]'),
+]
 # Stage directions reworded for our staging: (scene, Folger wording, our wording)
 DIRECTIONS = [('ham45', 'Enter Laertes with others.', 'Enter Laertes.')]
 # Our own stage directions, added after the direction given: (scene, after, new direction)
@@ -471,6 +484,19 @@ for k, (f, a, s, loc, start, end) in WANT.items():
             hit[0]['sung'] = True
             if rng:
                 hit[0]['sl'] = list(rng)
+    # last, so every cut above can still be written against Folger's own labels
+    for ck, old, new in RELABEL:
+        if ck == k:
+            for it in items:
+                if it.get('s') == old:
+                    it['s'] = new
+    for ck, old, new in RELABEL_DIRECTIONS:
+        if ck == k:
+            for it in items:
+                if it.get('d') == old:
+                    it['d'] = new
+                if it.get('l'):
+                    it['l'] = [x.replace(old, new) for x in it['l']]
     nums = [it['n'] for it in items if it.get('n')]
     out[k] = {
         'play': PLAY[f], 'act': a, 'scene': s, 'title': f'SCENE {ROMAN[s]}.  {loc}',
