@@ -2504,7 +2504,7 @@ const bookable=()=>ITEMS.filter(i=>i.actors[0]!=="Whole company");
 const countFor=id=>Object.values(bookings).filter(b=>b.type==="scene"&&b.scene===id).length;
 const actorLink=a=>CAST.includes(a)?`<a class="pill" href="#cast">${esc(a)}</a>`:`<span class="pill">${esc(a)}</span>`;
 const charLink=id=>CH[id]?`<a class="pill" href="#character-${id}">${esc(CH[id].name)}</a>`:"";
-const HEADSHOT={"Chris Kelly":"headshots/chris-kelly-2.jpg"};let HEADS={};
+const HEADSHOT={"Chris Kelly":"headshots/chris-kelly-2.jpg","Anna Maud":"headshots/anna-maud.jpg"};let HEADS={};
 const headSrc=name=>HEADSHOT[name]||HEADS[name]||null;
 /* who is coming to a booking: the booker plus tagged partners (older bookings: everyone in the scene) */
 const partnersOf=(sid,booker)=>(IT[sid]?IT[sid].actors:[]).filter(a=>a!==booker&&a!=="Vacant");
