@@ -37,3 +37,5 @@ Themes by play: Love = Midsummer, Shrew, As You Like It · Power = Macbeth, Rich
 Accepting parts and roles, bookings, attendance and director's notes are saved in Supabase.
 
 The director-only **To do** page (`#todo`) saves to the `todos` collection through the director code; run `supabase/todos-private.sql` once so the list is hidden from everyone else. Everyone picks their name in My panel; editing notes and settings needs the director code.
+
+The director-only **Open Day** page (`#openday`) holds everything for the workshop on 19 December 2026. The attendees' names and ticks are kept in the private `todos` collection (id `openday-20261219`), not in this repo.
