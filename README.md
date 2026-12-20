@@ -20,7 +20,7 @@ Themes by play: Love = Midsummer, Shrew, As You Like It · Power = Macbeth, Rich
 | Path | Contents |
 |---|---|
 | `index.html` | The site: a single file with no build step. |
-| `posters/social/` | Everything for the run at The BCN Studio: the 8-piece Instagram set (posts 1080×1350, stories 1080×1920), the ticket, the share image and the casting workshop posters; `thumb/` holds the small versions. Built by `posters/source/social.py` and `gen.py`. |
+| `posters/social/` | Everything for the run at The BCN Studio: the 8-piece Instagram set (posts 1080×1350, stories 1080×1920), the ticket and the share image; `thumb/` holds the small versions. Built by `posters/source/social.py` and `gen.py`. |
 | `posters/source/` | The poster generator (`gen.py`) and renderer (`shoot.js`, Playwright). Same emblems and colours as before; type and layout match the website (Inter Tight / Inter, left-aligned two-tone titles, colour tags). Run: `python3 gen.py <fonts dir> build && node shoot.js build`. Fonts: Inter and Inter Tight from @fontsource. |
 | `supabase/setup.sql` | Database tables, access rules and activity log (the director code is set privately). |
 | `scripts/scenes.json` | Text of every scene used, from **The Folger Shakespeare** (Folger Shakespeare Library, ed. Mowat & Werstine, CC BY-NC), our text of record. Each scene carries its Folger line range and a link to the scene on folger.edu. |
@@ -38,4 +38,4 @@ Accepting parts and roles, bookings, attendance and director's notes are saved i
 
 The director-only **To do** page (`#todo`) saves to the `todos` collection through the director code; run `supabase/todos-private.sql` once so the list is hidden from everyone else. Everyone picks their name in My panel; editing notes and settings needs the director code.
 
-The **Open Day** page (`#openday`) holds everything for the workshop on 19 December 2026 and is open to everyone. Visitors see attendees as first name and initial (`content` / `openday-names`) and their ticks stay on their own device. Full names and shared ticks need the director code (`todos` / `openday-20261219`). No names are kept in this repo.
+The **Open Day** page (`#openday`) holds the director's materials for the workshop on 19 December 2026. It is director only: it needs the director code, like Venues, To do and Emails. Names and ticks live in `todos` / `openday-20261219`. No names are kept in this repo.
