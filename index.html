@@ -2124,14 +2124,14 @@ a.pill.scchip:hover{border-color:var(--acc)!important;color:#fff!important;backg
 
 <script>
 /* ================= DATA ================= */
-const CAST=["Chrystele Alix","Carlos Toca","Alex Lui","Sarah Burns","Adrian P. Smith","Michael Strelow","Teo Jansen","Ella Arkeus","Aldo D'Ibaños","Jessica Kollande","Aguibou Ba","Dave Walsh","Anna Maud","Oisín Flynn","Laura Miravitlles de Castro"];
+const CAST=["Chrystele Alix","Carlos Toca","Alex Lui","Sarah Burns","Adrian P. Smith","Michael Strelow","Teo Jansen","Ella Arkeus","Aldo D'Ibaños","Jessica Kollande","Aguibou Ba","Dave Walsh","Anna Maud","Oisín Flynn"];
 const ck=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 
 const CHARS=[
  {id:"macbeth",name:"Macbeth",play:"Macbeth",actor:"Aguibou Ba",bio:"A Scottish general and war hero. The witches' prophecy wakes an ambition he can't control. He murders his way to the crown and ends up hollowed out by what he has done."},
  {id:"lady-macbeth",name:"Lady Macbeth",play:"Macbeth",actor:"Jessica Kollande",bio:"Macbeth's wife and, at first, the stronger will of the two. She drives him to murder Duncan, but by the middle of the play he has stopped confiding in her. She dies offstage, broken by guilt."},
  {id:"banquo",name:"Banquo",play:"Macbeth",actor:"Teo Jansen",bio:"Macbeth's fellow general, who hears the same prophecy: he will father kings without being one. His decency makes him a threat, and Macbeth has him murdered. In our staging his body is carried off by the company and becomes the dead Edward that Anne mourns."},
- {id:"witches",name:"The Witches",play:"Macbeth",actor:"Vacant, Laura Miravitlles de Castro, Vacant",bio:"Three 'weird sisters' who speak in riddles and rhyme. They never tell Macbeth to kill anyone. They only name what he already wants."},
+ {id:"witches",name:"The Witches",play:"Macbeth",actor:"Vacant, Vacant, Vacant",bio:"Three 'weird sisters' who speak in riddles and rhyme. They never tell Macbeth to kill anyone. They only name what he already wants."},
  {id:"seyton",name:"Seyton",play:"Macbeth",actor:"Chrystele Alix",bio:"Macbeth's officer at Dunsinane, among the last to stay loyal. It is Seyton who brings the news: 'The queen, my lord, is dead.'"},
  {id:"hamlet",name:"Hamlet",play:"Hamlet",actor:"Vacant",bio:"Prince of Denmark, grieving his father and disgusted by his mother's quick remarriage to his uncle. Brilliant, cruel and paralysed by thought. His feigned madness destroys Ophelia along the way."},
  {id:"ophelia",name:"Ophelia",play:"Hamlet",actor:"Chrystele Alix",bio:"Polonius's daughter and Laertes's sister. She loves Hamlet but obeys her father, and Hamlet turns on her. After her father's death she goes mad and drowns. In this showcase, her arc is the spine of the Hamlet scenes."},
@@ -2145,7 +2145,7 @@ const CHARS=[
  {id:"oberon",name:"Oberon",play:"A Midsummer Night's Dream",actor:"Aguibou Ba",bio:"King of the Fairies. Quarrelling with Titania, he uses a love potion to humiliate her. He also takes pity on Helena, which sets off the lovers' chaos."},
  {id:"titania",name:"Titania",play:"A Midsummer Night's Dream",actor:"Ella Arkeus",bio:"Queen of the Fairies, proud and defiant. She refuses to give up a changeling boy to Oberon, and their quarrel has thrown the seasons into disorder."},
  {id:"puck",name:"Puck",play:"A Midsummer Night's Dream",actor:"Vacant",bio:"Oberon's mischievous servant, also called Robin Goodfellow. He puts the potion on the wrong Athenian and finds the result hilarious: 'Lord, what fools these mortals be!'"},
- {id:"fairy",name:"Mustardseed",play:"A Midsummer Night's Dream",actor:"Laura Miravitlles de Castro",bio:"Fairy spirit Mustardseed. Cheeky, loves a gossip. She meets Puck in the wood, sings of her work for the queen, 'Over hill, over dale', and recognises him as the mischief-maker Robin Goodfellow."},
+ {id:"fairy",name:"Mustardseed",play:"A Midsummer Night's Dream",actor:"Vacant",bio:"Fairy spirit Mustardseed. Cheeky, loves a gossip. She meets Puck in the wood, sings of her work for the queen, 'Over hill, over dale', and recognises him as the mischief-maker Robin Goodfellow."},
  {id:"ross",name:"Ross",play:"Macbeth",actor:"Vacant",bio:"A Scottish thane and the play's messenger of bad news. He brings Macbeth the title of Cawdor without knowing what it will unlock."},
  {id:"angus",name:"Angus",play:"Macbeth",actor:"Vacant",bio:"A Scottish thane who rides with Ross to greet Macbeth on the heath, and later watches the man he helped crown come apart."},
  {id:"macbeth-servant",name:"Macbeth's Servant",play:"Macbeth",actor:"Vacant",bio:"The servant who fetches Banquo for Lady Macbeth, and so sets the murder in motion without knowing it."},
@@ -2179,7 +2179,7 @@ const PARTS=[
  {id:"kate",ch:"kate",name:"Katherine (Kate)",actor:"Vacant",words:236},
  {id:"hermia",ch:"hermia",name:"Hermia",actor:"Anna Maud",words:502},
  {id:"ophelia",ch:"ophelia",name:"Ophelia",actor:"Chrystele Alix",words:761},
- {id:"witch-2",ch:"witches",name:"Second Witch",actor:"Laura Miravitlles de Castro",words:42},
+ {id:"witch-2",ch:"witches",name:"Second Witch",actor:"Vacant",words:42},
  {id:"laertes",ch:"laertes",name:"Laertes",actor:"Carlos Toca",words:907},
  {id:"gertrude",ch:"gertrude",name:"Gertrude",actor:"Jessica Kollande",words:301},
  {id:"claudius",ch:"claudius",name:"Claudius",actor:"Alex Lui",words:470},
@@ -2200,7 +2200,7 @@ const PARTS=[
  {id:"oberon",ch:"oberon",name:"Oberon",actor:"Aguibou Ba",words:925},
  {id:"titania",ch:"titania",name:"Titania",actor:"Ella Arkeus",words:286},
  {id:"amiens",ch:"amiens",name:"Amiens",actor:"Vacant",words:24},
- {id:"fairy",ch:"fairy",name:"Mustardseed",actor:"Laura Miravitlles de Castro",words:70},
+ {id:"fairy",ch:"fairy",name:"Mustardseed",actor:"Vacant",words:70},
  {id:"duke-senior",ch:"duke-senior",name:"Duke Senior",actor:"Aldo D'Ibaños",words:134},
  {id:"ross",ch:"ross",name:"Ross",actor:"Vacant",words:29},
  {id:"angus",ch:"angus",name:"Angus",actor:"Vacant",words:69},
@@ -2231,17 +2231,17 @@ const ORDER=[
  {id:"mos-open",type:"mosaic",n:"◐",play:"Mosaic",title:"Opening: the characters",actors:["Whole company"],chars:[],mins:3,
   syn:"The whole company introduces itself in one image-driven montage. Each character steps out of the dark for a single gesture, line or pose, then is swallowed back into the ensemble. It sets out the world before any scene begins.",
   ideas:"Start with a black stage and a single light. Characters cross in pairs that mirror the show's themes: lovers, rivals, kings, the mad. End on the three witches, hands joined, which hands straight over to the ritual."},
- {id:"mos-witches",type:"mosaic",n:"◐",play:"Macbeth 1.1",title:"The witches' ritual",actors:["Vacant","Laura Miravitlles de Castro","Vacant"],chars:["witches"],mins:2,
+ {id:"mos-witches",type:"mosaic",n:"◐",play:"Macbeth 1.1",title:"The witches' ritual",actors:["Vacant","Vacant","Vacant"],chars:["witches"],mins:2,
   syn:"Macbeth 1.1, the opening scene of the play, staged as a ritual. In thunder the three sisters meet, name the time and the place ('There to meet with Macbeth'), and chant 'Fair is foul, and foul is fair', so that when Macbeth and Banquo arrive in 1.3, the prophecy feels prepared and fated.",
   ideas:"Speak or chant the scene's 12 lines as an incantation, repeating and layering them. Use a low drum and breath sounds. Bodies form a circle behind a backlit scrim; the spell is being cast, not just discussed."},
- {id:"mac13",type:"scene",n:"1",play:"Macbeth 1.3",title:"The witches' prophecy",actors:["Aguibou Ba","Teo Jansen","Vacant","Laura Miravitlles de Castro","Vacant"],chars:["macbeth","banquo","witches"],mins:5,
+ {id:"mac13",type:"scene",n:"1",play:"Macbeth 1.3",title:"The witches' prophecy",actors:["Aguibou Ba","Teo Jansen","Vacant","Vacant","Vacant"],chars:["macbeth","banquo","witches"],mins:5,
   syn:"On a blasted heath, the witches greet Macbeth as Thane of Glamis, Thane of Cawdor and king hereafter, and tell Banquo his children will be kings. Moments later, news arrives that Macbeth has been made Thane of Cawdor.",arc:"Macbeth arc: the beginning (temptation)."},
  {id:"ayl21",type:"scene",n:"2",play:"As You Like It 2.1",title:"Now, my co-mates",actors:["Aldo D'Ibaños","Vacant"],chars:["duke-senior","amiens"],mins:2,
   syn:"In the Forest of Arden, the exiled Duke tells his followers that this life is sweeter than the 'painted pomp' of court: 'sweet are the uses of adversity.'",arc:"Contrast: a ruler at peace without his crown, soon after Macbeth is promised one."},
- {id:"mos-fairy",type:"mosaic",n:"◐",play:"Mosaic",title:"The fairy dance",actors:["Ella Arkeus","Aguibou Ba","Vacant","Laura Miravitlles de Castro"],chars:["titania","oberon","puck","fairy"],mins:2,
+ {id:"mos-fairy",type:"mosaic",n:"◐",play:"Mosaic",title:"The fairy dance",actors:["Ella Arkeus","Aguibou Ba","Vacant","Vacant"],chars:["titania","oberon","puck","fairy"],mins:2,
   syn:"The wood wakes. Titania's fairies dance in from the dark, circling and teasing, until the fairy king and queen arrive. It opens the Midsummer scenes and turns the stage into the Athenian wood.",
   ideas:"Low moonlight and haze. Fairies enter in pairs, weaving between the foam rocks; one held picture as Titania and Oberon meet, then straight into 'Ill met by moonlight'."},
- {id:"mnd21a",type:"scene",n:"3",play:"Midsummer 2.1",title:"Oberon & Titania",actors:["Aguibou Ba","Ella Arkeus","Vacant","Laura Miravitlles de Castro","Sarah Burns","Oisín Flynn"],chars:["oberon","titania","puck","fairy","helena","demetrius"],mins:7,
+ {id:"mnd21a",type:"scene",n:"3",play:"Midsummer 2.1",title:"Oberon & Titania",actors:["Aguibou Ba","Ella Arkeus","Vacant","Vacant","Sarah Burns","Oisín Flynn"],chars:["oberon","titania","puck","fairy","helena","demetrius"],mins:7,
   syn:"The fairy king and queen meet by moonlight and quarrel over a changeling boy. Titania describes how their feud has wrecked the seasons, and they part with nothing settled. Oberon sends Puck for the love-in-idleness flower; then Demetrius storms through the wood hunting Hermia, with Helena begging at his heels: 'I am your spaniel.' Oberon, invisible, watches, pities her, and sends Puck to anoint 'the Athenian'.",arc:"Midsummer arc: the cause, and the plan set in motion."},
  {id:"ham13",type:"scene",n:"4",play:"Hamlet 1.3",title:"Laertes warns Ophelia",actors:["Carlos Toca","Chrystele Alix","Teo Jansen"],chars:["laertes","ophelia","polonius"],mins:2,
   syn:"Leaving for France, Laertes warns his sister that Hamlet's love is a passing fancy and that a prince cannot choose freely. Ophelia promises to keep his advice, and teases him to follow it himself.",arc:"Ophelia arc: innocence and warning."},
@@ -2254,7 +2254,7 @@ const ORDER=[
   syn:"Banished from Rome, Coriolanus arrives in disguise at Aufidius's house in Antium and offers himself: kill me, or let me fight 'against my cankered country.' Aufidius embraces him.",arc:"Exile, part two: unlike Duke Senior, Coriolanus turns his exile into revenge."},
  {id:"ham31",type:"scene",n:"7",play:"Hamlet 3.1",title:"The nunnery scene",actors:["Vacant","Chrystele Alix"],chars:["hamlet","ophelia"],mins:4,
   syn:"Sent by her father, Ophelia tries to return Hamlet's letters and gifts. He turns on her, denying he ever loved her, and drives her away: 'Get thee to a nunnery.'",arc:"Ophelia arc: rejection."},
- {id:"mos-crown",type:"mosaic",n:"◐",play:"Macbeth 2.2 · Hamlet 1.5",title:"The crowning",actors:["Aguibou Ba","Jessica Kollande","Vacant","Laura Miravitlles de Castro","Vacant","Alex Lui","Vacant"],chars:["macbeth","lady-macbeth","witches","claudius","hamlet"],mins:4,
+ {id:"mos-crown",type:"mosaic",n:"◐",play:"Macbeth 2.2 · Hamlet 1.5",title:"The crowning",actors:["Aguibou Ba","Jessica Kollande","Vacant","Vacant","Vacant","Alex Lui","Vacant"],chars:["macbeth","lady-macbeth","witches","claudius","hamlet"],mins:4,
   syn:"The biggest stylised piece in the evening: one murder told twice, in two courts at once, wordless throughout. A king sleeps centre and the same body serves as Duncan and as Hamlet's father. On one side Lady Macbeth dances her husband to the bed until he takes the dagger; on the other Claudius pours poison into the sleeping ear while Hamlet watches from outside the light and cannot reach it. Both murders land on the same beat, two crowns come down, and two queens take their places. It carries the two things the evening otherwise never shows: how Macbeth came by the crown, and why Hamlet is as he is.",
   beats:"1. The witches draw their circle out of the dark. The low drum and breath from the first ritual return.\n2. The king is discovered asleep, centre. One body, both murdered kings.\n3. Stage left, the persuasion: Lady Macbeth works Macbeth towards the bed in mime, hand over hand, until he takes the dagger. Nothing is said.\n4. Stage right, the poisoning: Claudius with the vial, slow and courtly, to the sleeping ear. Hamlet is the only witness and cannot cross into it.\n5. Both murders land on the same beat. The body does not move again.\n6. Two crowns are lowered: the witches set Macbeth's, the court sets Claudius's.\n7. Gertrude takes Claudius's arm; Lady Macbeth takes Macbeth's. Four figures, two thrones, one corpse.\n8. Everything drains away but Macbeth, left sleepless and alone, straight into 3.2.",
   ideas:"• Nobody speaks. Everything here is carried by the body, the light and the score.\n• One actor is both murdered kings. The same man is killed twice, two different ways, and does not get up.\n• Keep the halves apart. Claudius works in cold light with the vial and the ear; Macbeth in the witches' red with the dagger. Nobody crosses the centre line until the crowns come down.\n• Hamlet watches. He is the only pair of eyes on stage and he cannot reach what he is looking at. The Macbeth side has no witness at all — that difference is the whole point, so resist the urge to give Macbeth an onlooker.\n• Lady Macbeth, this is where your argument is won. You have 91 words in the rest of the show and all of them come after this; here you do it with your hands.\n• The two murders land on the same beat. Count it together and trust the drummer, not each other.\n• The crowns are not a flourish. The witches set Macbeth's, the court sets Claudius's. Two thrones, two queens, one corpse still on the floor.\n• Macbeth, you are left alone in it and walk straight into 3.2. No reset, no blackout.\n• The poisoning in dumbshow is Hamlet's own device. We are not inventing it; it is how the play stages the murder itself.\n• This is the most movement-heavy piece in the evening. It will take several Saturdays, not one.\n• Mercutio's death is not in this piece. A street killing in hot blood breaks the ritual, and his death is something the audience has to follow rather than absorb. It gets its own fight, later."},
@@ -2504,7 +2504,7 @@ const bookable=()=>ITEMS.filter(i=>i.actors[0]!=="Whole company");
 const countFor=id=>Object.values(bookings).filter(b=>b.type==="scene"&&b.scene===id).length;
 const actorLink=a=>CAST.includes(a)?`<a class="pill" href="#cast">${esc(a)}</a>`:`<span class="pill">${esc(a)}</span>`;
 const charLink=id=>CH[id]?`<a class="pill" href="#character-${id}">${esc(CH[id].name)}</a>`:"";
-const HEADSHOT={"Chris Kelly":"headshots/chris-kelly-2.jpg","Anna Maud":"headshots/anna-maud.jpg","Oisín Flynn":"headshots/oisin-flynn.jpg","Ella Arkeus":"headshots/ella-arkeus.jpg","Laura Miravitlles de Castro":"headshots/laura-miravitlles.jpg"};let HEADS={};
+const HEADSHOT={"Chris Kelly":"headshots/chris-kelly-2.jpg","Anna Maud":"headshots/anna-maud.jpg","Oisín Flynn":"headshots/oisin-flynn.jpg","Ella Arkeus":"headshots/ella-arkeus.jpg"};let HEADS={};
 const headSrc=name=>HEADSHOT[name]||HEADS[name]||null;
 /* who is coming to a booking: the booker plus tagged partners (older bookings: everyone in the scene) */
 const partnersOf=(sid,booker)=>(IT[sid]?IT[sid].actors:[]).filter(a=>a!==booker&&a!=="Vacant");
