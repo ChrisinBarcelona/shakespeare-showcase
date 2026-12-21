@@ -2124,14 +2124,14 @@ a.pill.scchip:hover{border-color:var(--acc)!important;color:#fff!important;backg
 
 <script>
 /* ================= DATA ================= */
-const CAST=["Chrystele Alix","Carlos Toca","Alex Lui","Sarah Burns","Adrian P. Smith","Teo Jansen","Ella Arkeus","Aldo D'Ibaños","Jessica Kollande","Aguibou Ba","Dave Walsh","Anna Maud","Oisín Flynn"];
+const CAST=["Chrystele Alix","Carlos Toca","Alex Lui","Sarah Burns","Adrian P. Smith","Teo Jansen","Ella Arkeus","Aldo D'Ibaños","Jessica Kollande","Aguibou Ba","Dave Walsh","Anna Maud","Oisín Flynn","Rebecca Tanwen"];
 const ck=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 
 const CHARS=[
  {id:"macbeth",name:"Macbeth",play:"Macbeth",actor:"Aguibou Ba",bio:"A Scottish general and war hero. The witches' prophecy wakes an ambition he can't control. He murders his way to the crown and ends up hollowed out by what he has done."},
  {id:"lady-macbeth",name:"Lady Macbeth",play:"Macbeth",actor:"Jessica Kollande",bio:"Macbeth's wife and, at first, the stronger will of the two. She drives him to murder Duncan, but by the middle of the play he has stopped confiding in her. She dies offstage, broken by guilt."},
  {id:"banquo",name:"Banquo",play:"Macbeth",actor:"Vacant",bio:"Macbeth's fellow general, who hears the same prophecy: he will father kings without being one. His decency makes him a threat, and Macbeth has him murdered. In our staging his body is carried off by the company and becomes the dead Edward that Anne mourns."},
- {id:"witches",name:"The Witches",play:"Macbeth",actor:"Vacant, Vacant, Vacant",bio:"Three 'weird sisters' who speak in riddles and rhyme. They never tell Macbeth to kill anyone. They only name what he already wants."},
+ {id:"witches",name:"The Witches",play:"Macbeth",actor:"Rebecca Tanwen, Vacant, Vacant",bio:"Three 'weird sisters' who speak in riddles and rhyme. They never tell Macbeth to kill anyone. They only name what he already wants."},
  {id:"seyton",name:"Seyton",play:"Macbeth",actor:"Chrystele Alix",bio:"Macbeth's officer at Dunsinane, among the last to stay loyal. It is Seyton who brings the news: 'The queen, my lord, is dead.'"},
  {id:"hamlet",name:"Hamlet",play:"Hamlet",actor:"Vacant",bio:"Prince of Denmark, grieving his father and disgusted by his mother's quick remarriage to his uncle. Brilliant, cruel and paralysed by thought. His feigned madness destroys Ophelia along the way."},
  {id:"ophelia",name:"Ophelia",play:"Hamlet",actor:"Chrystele Alix",bio:"Polonius's daughter and Laertes's sister. She loves Hamlet but obeys her father, and Hamlet turns on her. After her father's death she goes mad and drowns. In this showcase, her arc is the spine of the Hamlet scenes."},
@@ -2173,7 +2173,7 @@ const PARTS=[
  {id:"banquo",ch:"banquo",name:"Banquo",actor:"Vacant",words:308},
  {id:"hamlet",ch:"hamlet",name:"Hamlet",actor:"Vacant",words:2387},
  {id:"lady-macbeth",ch:"lady-macbeth",name:"Lady Macbeth",actor:"Jessica Kollande",words:91},
- {id:"witch-1",ch:"witches",name:"First Witch",actor:"Vacant",words:186},
+ {id:"witch-1",ch:"witches",name:"First Witch",actor:"Rebecca Tanwen",words:186},
  {id:"kate",ch:"kate",name:"Katherine (Kate)",actor:"Vacant",words:236},
  {id:"hermia",ch:"hermia",name:"Hermia",actor:"Anna Maud",words:502},
  {id:"ophelia",ch:"ophelia",name:"Ophelia",actor:"Chrystele Alix",words:696},
@@ -2230,7 +2230,7 @@ const ORDER=[
  {id:"mos-witches",type:"mosaic",n:"◐",play:"Macbeth 1.1",title:"The witches' ritual",actors:["Vacant","Vacant","Vacant"],chars:["witches"],mins:2,
   syn:"Macbeth 1.1, the opening scene of the play, staged as a ritual. In thunder the three sisters meet, name the time and the place ('There to meet with Macbeth'), and chant 'Fair is foul, and foul is fair', so that when Macbeth and Banquo arrive in 1.3, the prophecy feels prepared and fated.",
   ideas:"Speak or chant the scene's 12 lines as an incantation, repeating and layering them. Use a low drum and breath sounds. Bodies form a circle behind a backlit scrim; the spell is being cast, not just discussed."},
- {id:"mac13",type:"scene",n:"1",play:"Macbeth 1.3",title:"The witches' prophecy",actors:["Aguibou Ba","Vacant","Vacant","Vacant","Vacant","Teo Jansen"],chars:["macbeth","banquo","witches","ross"],mins:5,
+ {id:"mac13",type:"scene",n:"1",play:"Macbeth 1.3",title:"The witches' prophecy",actors:["Aguibou Ba","Vacant","Rebecca Tanwen","Vacant","Vacant","Teo Jansen"],chars:["macbeth","banquo","witches","ross"],mins:5,
   syn:"On a blasted heath, the witches greet Macbeth as Thane of Glamis, Thane of Cawdor and king hereafter, and tell Banquo his children will be kings. Moments later, news arrives that Macbeth has been made Thane of Cawdor.",arc:"Macbeth arc: the beginning (temptation)."},
  {id:"ayl21",type:"scene",n:"2",play:"As You Like It 2.1",title:"Now, my co-mates",actors:["Aldo D'Ibaños"],chars:["duke-senior"],mins:2,
   syn:"In the Forest of Arden, the exiled Duke tells his followers that this life is sweeter than the 'painted pomp' of court: 'sweet are the uses of adversity.'",arc:"Contrast: a ruler at peace without his crown, soon after Macbeth is promised one."},
@@ -2500,7 +2500,7 @@ const bookable=()=>ITEMS.filter(i=>i.actors[0]!=="Whole company");
 const countFor=id=>Object.values(bookings).filter(b=>b.type==="scene"&&b.scene===id).length;
 const actorLink=a=>CAST.includes(a)?`<a class="pill" href="#cast">${esc(a)}</a>`:`<span class="pill">${esc(a)}</span>`;
 const charLink=id=>CH[id]?`<a class="pill" href="#character-${id}">${esc(CH[id].name)}</a>`:"";
-const HEADSHOT={"Chris Kelly":"headshots/chris-kelly-2.jpg","Anna Maud":"headshots/anna-maud.jpg","Oisín Flynn":"headshots/oisin-flynn.jpg","Ella Arkeus":"headshots/ella-arkeus.jpg"};let HEADS={};
+const HEADSHOT={"Chris Kelly":"headshots/chris-kelly-2.jpg","Anna Maud":"headshots/anna-maud.jpg","Oisín Flynn":"headshots/oisin-flynn.jpg","Ella Arkeus":"headshots/ella-arkeus.jpg","Rebecca Tanwen":"headshots/rebecca-tanwen.jpg"};let HEADS={};
 const headSrc=name=>HEADSHOT[name]||HEADS[name]||null;
 /* who is coming to a booking: the booker plus tagged partners (older bookings: everyone in the scene) */
 const partnersOf=(sid,booker)=>(IT[sid]?IT[sid].actors:[]).filter(a=>a!==booker&&a!=="Vacant");
