@@ -28,7 +28,7 @@ Themes by play: Love = Midsummer, Shrew, As You Like It · Power = Macbeth, Rich
 
 ## Key details
 
-- **Shows:** The BCN Studio, C/ d'Elkano 26, 1A, Poble-sec (production plan 27-008_2027). Sat & Sun 24–25 April, 1–2 May, 8–9 May; 15–16 May pending. Arrive 18:00, warm-up 18:30, doors 19:30, curtain 20:00, end 21:30 (90 min with a 10-min interval). €15 online / €17 at the door, 50 seats. Venue rehearsals Thu 22 & Fri 23 April, 10:00–13:00. Contact: Annie O'Callaghan (annie@thebcnstudio.com); ticketing/event page Rebeca (coordinator@thebcnstudio.com).
+- **Shows:** The BCN Studio, C/ d'Elkano 26, 1A, Poble-sec (production plan 27-008_2027). Sat & Sun 24–25 April, 1–2 May, 8–9 May; 15–16 May pending. Arrive 18:00, warm-up 18:30, doors 19:30, curtain 20:00 (10-min interval). €15 online / €17 at the door, 50 seats. Venue rehearsals Thu 22 & Fri 23 April, 10:00–13:00. Contact: Annie O'Callaghan (annie@thebcnstudio.com); ticketing/event page Rebeca (coordinator@thebcnstudio.com).
 - **Saturday rehearsals:** Centre Cultural Albareda, Carrer d'Albareda 22–24, 08004 Barcelona. 09:00–11:30, every Saturday 7 Nov 2026 – 17 Apr 2027 (breaks 26 Dec, 2 Jan, 27 Mar). Sat 28 Nov 2026 is at Barcelona Code School, Carrer de París 157 (ground floor, black door), 09:30–12:00. Full run-throughs on 3, 10 and 17 April.
 - **Weekday sessions:** Barcelona Code School, Carrer de París 157, 08036 Barcelona. Mon–Fri 15:30–19:30.
 
