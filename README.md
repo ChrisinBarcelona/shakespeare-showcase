@@ -8,7 +8,9 @@ The website for the show: [shakespeareshow.actor](https://shakespeareshow.actor)
 | `company.html` | The login for the cast and for theatres. |
 | `vault/` | The company site, the theatre pages and the working files, all encrypted. |
 | `tools/site.py` | Unlocks the working files and builds the site. |
-| `posters/` | Posters and the generator that draws them. |
+| `posters/social/` | The posters, from the Figma file "The Power of Shakespeare — Poster" (page "Thursday 10 2026"). `web/` is the slider on the audience page, `thumb/` the company site. |
+| `posters/art-*.svg` | The crown, the king and queen, and the grass from the Passion poster. |
+| `posters/source/` | The old poster generator. Only its silhouettes are still used. |
 
 ## Making a change
 

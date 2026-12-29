@@ -30,7 +30,7 @@ def unseal(path,secret):
 def do_open():
     tarfile.open(fileobj=io.BytesIO(unseal("vault/source.enc",login("SS_CAST")))).extractall(".",filter="data"); print("Unlocked into private/")
 
-PLAYS=[("Macbeth","macbeth","#D8432A","Three witches, one prophecy, a crown soaked in blood."),
+PLAYS=[("Macbeth","macbeth","#CC3E28","Three witches, one prophecy, a crown soaked in blood."),
  ("A Midsummer Night's Dream","midsummer","#86B566","Four lovers, one forest, and the fairies who toy with them."),
  ("Hamlet","hamlet","#7FA2BE","A prince, a ghost, and a murder to avenge."),
  ("The Taming of the Shrew","shrew","#E5A92A","Kate and Petruchio: a duel of wits at full speed."),
@@ -39,31 +39,24 @@ PLAYS=[("Macbeth","macbeth","#D8432A","Three witches, one prophecy, a crown soak
  ("Coriolanus","coriolanus","#D9822B","A war hero who can’t stand the people he saved.")]
 NUM="zero one two three four five six seven eight nine ten".split()
 def artwork():
-    """Same emblems and figures as the posters (posters/source/gen.py)."""
+    """Silhouettes for actors without a photo (posters/source/gen.py)."""
     src=open("posters/source/gen.py").read(); g={}
     exec("import math,random\nINK='#111010'\n"+src[src.index("def person("):src.index("THEMES = {")]+src[src.index("def grass("):src.index("def esc(")],g)
-    g["boar"]=re.search(r' d="([^"]+)"',open("posters/source/boar.svg").read()).group(1); return g
+    return g
 def shrink(s): return re.sub(r"\d+\.\d{2,}",lambda m:f"{float(m.group()):.1f}",s)
 def slug(n):
     import unicodedata
     return re.sub(r"[^a-z0-9]+","-","".join(c for c in unicodedata.normalize("NFD",n.lower()) if not unicodedata.combining(c))).strip("-")
 def public(d):
-    g=artwork(); rnd=random.Random("company"); e=html.escape; motif,person=g["motif"],g["person"]
-    garland=f'<svg class="garland" viewBox="440 0 200 700" preserveAspectRatio="xMidYMin meet" aria-hidden="true">{motif("all",540,0,700,"#D8432A",rnd)}</svg>'
-    folk=f'<svg class="folk" viewBox="200 0 680 146" preserveAspectRatio="xMidYMax meet" aria-hidden="true">{g["FIGS"]["all"](146,130)}</svg>'
-    grass="data:image/svg+xml,"+urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 26" preserveAspectRatio="none"><path fill="#111010" d="{shrink(g["grass"](26,rnd,1080))}"/></svg>',safe=" =:/'")
+    g=artwork(); e=html.escape; person=g["person"]
     have={c["play"] for c in d["chars"]}; plays=[p for p in PLAYS if p[0] in have]; col={p[0]:p[2] for p in PLAYS}; cards=""
     for name,k,c,hook in plays:
-        r=random.Random(k); gy=894
-        if k=="richard": m=f'<rect x="537" y="-3000" width="6" height="3110"/><circle cx="540" cy="350" r="245" fill="#B492D2"/><path transform="translate(346,135)" fill-rule="evenodd" d="{g["boar"]}"/>'
-        elif k=="ayli": m=motif(k,540,130,900,c,r)
-        else: m=motif(k,540,60,730,c,r)+('' if k in("hamlet","midsummer","coriolanus") else '<rect x="537" y="-3000" width="6" height="3000"/>')
-        cards+=f'<article class="play" style="--c:{c}"><div class="panel"><svg viewBox="230 0 620 900" aria-hidden="true">{m}{g["FIGS"][k](gy,130)}</svg><div class="grass"></div></div><div class="cap"><b>{e(name)}</b><p>{e(hook)}</p></div></article>'
+        cards+=f'<li><img src="/posters/social/web/{k}.webp" width="800" height="1000" loading="lazy" alt="{e(name)}. {e(hook)}"></li>'
     cast=""
     for n in sorted(d["cast"],key=lambda n:(-d["words"].get(n,0),n)):
         ps=[p for p in d["parts"] if p["actor"]==n]
         if not ps: continue
-        c=col.get(ps[0]["play"],"#D8432A"); src=d["heads"].get(n)
+        c=col.get(ps[0]["play"],"#CC3E28"); src=d["heads"].get(n)
         pic=f'<img src="/{src}" alt="{e(n)}" loading="lazy">' if src else f'<svg viewBox="-60 0 120 130" aria-hidden="true">{person(0,132,125,"woman" if n in d["women"] else "man")}</svg>'
         bio="".join(f"<p>{e(x)}</p>" for x in d["bio"].get(n,[])); link=d["profile"].get(n)
         if link: bio+=f'<p><a href="{e(link)}" target="_blank" rel="noopener">{"IMDb" if "imdb." in link else "Instagram" if "instagram." in link else "Website"}</a></p>'
@@ -72,7 +65,7 @@ def public(d):
     dates="".join((lambda x,i:f'<li><span>{x:%A}</span><b>{x.day}</b><span>{x:%B}</span><small>{"Opening night" if i==0 else "20:00"}</small></li>')(datetime.date.fromisoformat(s),i) for i,s in enumerate(d["shows"]))
     crew=". ".join(f'<b>{e(c["name"])}</b>, {e(c["role"].lower())}' for c in d["crew"] if c["name"]!="Chris Kelly"); crew=f'<p class="crew">{crew}.</p>' if crew else ""
     t=open("private/public.html",encoding="utf8").read(); n=NUM[len(plays)]
-    for k,v in dict(GARLAND=shrink(garland),FOLK=shrink(folk),GRASS=grass,PLAYS=shrink(cards),CAST=cast,DATES=dates,CREW=crew,NPLAYS=n,NPLAYSCAP=n.capitalize(),ONLINE=d["tickets"]["online"],DOOR=d["tickets"]["door"],SEATS=str(d["house"]["seats"])).items(): t=t.replace("{{"+k+"}}",v)
+    for k,v in dict(PLAYS=cards,CAST=cast,DATES=dates,CREW=crew,NPLAYS=n,NPLAYSCAP=n.capitalize(),ONLINE=d["tickets"]["online"],DOOR=d["tickets"]["door"],SEATS=str(d["house"]["seats"])).items(): t=t.replace("{{"+k+"}}",v)
     assert "{{" not in t; open("index.html","w",encoding="utf8").write(t)
 
 GET="""()=>({cast:CAST,parts:PARTS.map(p=>({name:p.name,actor:p.actor,play:playOf(p)})),chars:CHARS.map(c=>({play:c.play})),words:Object.fromEntries(CAST.map(n=>[n,PARTS.filter(p=>p.actor===n).reduce((a,p)=>a+p.words,0)])),
