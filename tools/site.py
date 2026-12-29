@@ -70,7 +70,7 @@ def public(d):
         cast+=f'<li><div class="pic" style="--c:{c}">{pic}</div><h3>{e(n)}</h3><p class="as">{e(" · ".join(p["name"] for p in ps))}</p>'+(f'<details><summary>About {e(n.split()[0])}</summary>{bio}</details>' if bio else "")+"</li>"
     import datetime
     dates="".join((lambda x,i:f'<li><span>{x:%A}</span><b>{x.day}</b><span>{x:%B}</span><small>{"Opening night" if i==0 else "20:00"}</small></li>')(datetime.date.fromisoformat(s),i) for i,s in enumerate(d["shows"]))
-    crew=". ".join(f'<b>{e(c["name"])}</b>, {e(c["role"].lower())}' for c in d["crew"] if c["name"]!="Chris Kelly")+"."
+    crew=". ".join(f'<b>{e(c["name"])}</b>, {e(c["role"].lower())}' for c in d["crew"] if c["name"]!="Chris Kelly"); crew=f'<p class="crew">{crew}.</p>' if crew else ""
     t=open("private/public.html",encoding="utf8").read(); n=NUM[len(plays)]
     for k,v in dict(GARLAND=shrink(garland),FOLK=shrink(folk),GRASS=grass,PLAYS=shrink(cards),CAST=cast,DATES=dates,CREW=crew,NPLAYS=n,NPLAYSCAP=n.capitalize(),ONLINE=d["tickets"]["online"],DOOR=d["tickets"]["door"],SEATS=str(d["house"]["seats"])).items(): t=t.replace("{{"+k+"}}",v)
     assert "{{" not in t; open("index.html","w",encoding="utf8").write(t)
