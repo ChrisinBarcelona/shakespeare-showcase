@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Company login · The Passion of Shakespeare</title><meta name="theme-color" content="#D8432A">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#111010;color:#f5f5f4;font:400 17px/1.5 Inter,system-ui,sans-serif;border-top:18px solid #D8432A;display:grid;place-items:center;padding:32px 20px}
+main{width:100%;max-width:400px}h1{font:600 52px/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em;margin:0 0 14px}h1 span{color:#a6a6ac}p{margin:0 0 24px;color:#c9c9cd}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}input{width:100%;height:52px;border:1px solid #6a6770;border-radius:10px;background:#1b1a1a;color:#fff;font:inherit;padding:0 14px}
+button{width:100%;height:52px;margin-top:24px;border:0;border-radius:99px;background:#D8432A;color:#111;font:600 17px Inter,sans-serif;cursor:pointer}button:disabled{opacity:.6}
+.show{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:4px 0 0}.show input{width:20px;height:20px}
+#err{color:#ff9d8c;min-height:1.5em;margin:12px 0 0}a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:2px}</style></head>
+<body><main><h1>Company <span>login</span></h1><p id="msg">For the cast, crew and theatres.</p>
+<form id="f" hidden><label for="u">Username</label><input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" required>
+<label class="show"><input type="checkbox" id="s"> Show password</label><button id="b">Log in</button><p id="err" role="alert"></p></form>
+<p style="margin-top:20px"><a href="/">Back to the show</a></p><noscript>This page needs JavaScript to log you in.</noscript></main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},busy=false;
+function b64(a){return btoa(String.fromCharCode.apply(null,new Uint8Array(a)))}function un(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+/* file = 16-byte salt, 12-byte iv, then AES-GCM of the gzipped page */
+async function get(n){var r=await fetch("/vault/"+n+".enc",{cache:"no-cache"});if(!r.ok)throw new Error("net");return new Uint8Array(await r.arrayBuffer())}
+async function open(d,raw){var k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);var z=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(16,28)},k,d.slice(28));
+ return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
+function show(h){document.open();document.write(h);document.close()}
+function form(){$("f").hidden=false;$("msg").textContent="For the cast, crew and theatres."}
+async function resume(){var s=null;try{s=JSON.parse(localStorage.getItem("ss_key"))}catch(e){}if(!s)return form();$("msg").textContent="Opening the company site…";
+ try{var d=await get(s.n)}catch(e){form();$("err").textContent="Couldn’t reach the site. Check your connection and reload.";return}
+ try{var h=await open(d,un(s.k))}catch(e){try{localStorage.removeItem("ss_key")}catch(_){}form();$("err").textContent="The password has changed. Log in again.";return}show(h)}
+$("s").onchange=function(){$("p").type=this.checked?"text":"password"};
+$("f").onsubmit=async function(e){e.preventDefault();if(busy)return;busy=true;$("b").disabled=true;$("b").textContent="Checking…";$("err").textContent="";var h=null,msg="";
+ try{var u=$("u").value.trim().toLowerCase(),p=$("p").value.trim();p=p.charAt(0).toLowerCase()+p.slice(1);var n=u.indexOf("theatre")===0?"theatre":"cast",d=await get(n);
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(u+":"+p),"PBKDF2",false,["deriveBits"]);
+  var raw=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:d.slice(0,16),iterations:600000},base,256);
+  try{h=await open(d,raw)}catch(x){msg=typeof DecompressionStream==="undefined"?"This browser is too old. Update it and try again.":"That username or password isn’t right."}
+  if(h){try{localStorage.setItem("ss_key",JSON.stringify({n:n,k:b64(raw)}))}catch(x){}}
+ }catch(x){msg="Couldn’t reach the site. Check your connection and try again."}
+ if(h)return show(h);busy=false;$("b").disabled=false;$("b").textContent="Log in";$("err").textContent=msg};
+resume()})();
+</script></body></html>
