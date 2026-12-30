@@ -18,7 +18,7 @@ The website for the show: [shakespeareshow.actor](https://shakespeareshow.actor)
 4. `python3 tools/site.py build`, then commit and push.
 
 The audience page takes its cast, roles, photos, dates and prices from `private/app.html`, so a casting change is made once. Vacant parts never show to the public.
-Photos on the audience page come from `headshots/`. A photo uploaded in My panel shows in the company site only.
+Photos on the audience page come from `headshots/`. A photo uploaded in Profile shows in the company site only.
 
 To change a password, build with the new one: everyone is logged out and signs in again.
 The site as it was before 29 December 2026 is in the branch `backup/company-site-2026-12-29`.
