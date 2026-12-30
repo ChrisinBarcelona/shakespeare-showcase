@@ -60,7 +60,7 @@ def public(d):
         else: m=motif(k,540,60,730,c,r)+('' if k in("hamlet","midsummer","coriolanus") else '<rect x="537" y="-3000" width="6" height="3000"/>')
         cards+=f'<article class="play" style="--c:{c}"><div class="panel"><svg viewBox="230 0 620 900" aria-hidden="true">{m}{g["FIGS"][k](gy,130)}</svg><div class="grass"></div></div><div class="cap"><b>{e(name)}</b><p>{e(hook)}</p></div></article>'
     cast=""
-    for n in sorted(d["cast"],key=lambda n:(-d["words"].get(n,0),n)):
+    for n in sorted(d["cast"],key=lambda n:(slug(n.split()[-1]),slug(n))):
         ps=[p for p in d["parts"] if p["actor"]==n]
         if not ps: continue
         c=col.get(ps[0]["play"],"#D8432A"); src=d["heads"].get(n)
