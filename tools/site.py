@@ -101,7 +101,7 @@ def build():
         b=p.chromium.launch(); page=b.new_page(); page.route("**/*",lambda r:r.fulfill(body=app if r.request.resource_type=="document" else "",content_type="text/html") if r.request.url.startswith("https://build.local/") and r.request.resource_type=="document" else r.abort())
         page.goto("https://build.local/"); public(page.evaluate(GET))
         page.add_init_script("window.SS_THEATRE=1"); page.goto("https://build.local/#x"); page.reload(); t=theatre(page,app); b.close()
-    seal("vault/cast.enc",app.encode(),cast); seal("vault/theatre.enc",t.encode(),th)
+    import mklight; seal("vault/cast.enc",mklight.add(app).encode(),cast); seal("vault/theatre.enc",t.encode(),th)
     buf=io.BytesIO()
     with tarfile.open(fileobj=buf,mode="w") as f: f.add("private")
     seal("vault/source.enc",buf.getvalue(),cast); print("Built index.html and vault/")

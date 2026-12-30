@@ -25,3 +25,18 @@ html.light .nav a.navcta:hover{background:#000!important}
 html.light .ssign{border:1px solid #e4e4e7}
 html.light .splate{background:#ffe500;color:#0a0a0a}
 html.light .head{background:#f1f0ee;border:1px solid #e4e4e7}
+/* 30 Dec 2026: polish on the light page */
+html.light .flyerimg img{border-color:#d6d3d1;box-shadow:0 22px 44px -26px rgba(0,0,0,.45)}
+html.light .nav a.on:not(.navcta){background:#e9e7e4!important;color:#0a0a0a!important}
+html.light .satwhere,html.light .satwhere b{color:#7c4a03!important}
+html.light .satplan li{background:#f3f2ef!important}
+html.light select:not(.rcsel){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151513' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:18px!important;background-position:right 16px center!important}
+html.light .share{background:#fff8e1!important;border-color:#e3b341!important}
+html.light .rnum{background:#18181b!important;color:#fff!important}
+html.light .sitefoot{border-top-color:#dedbd7!important}
+html.light .facts div{border-color:#e4e3e1!important}
+html.light .share .shtitle,html.light .swarn{color:#7c4a03!important}
+html.light .share .shicon{background:#f4c75c!important;color:#111!important}
+html.light .vacrow .vacname{color:#151513!important}
+html.light .vacrow .vacband{background:#18181b!important;color:#fff!important}
+html.light .vacrow .vacgo{color:#1d4ed8!important}
