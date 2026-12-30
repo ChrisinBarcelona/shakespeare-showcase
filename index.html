@@ -90,14 +90,15 @@ details p{color:#d4d4d7;margin:6px 0 10px;font-size:15px;line-height:1.5}
 dl{margin:0;display:grid;gap:0}dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 0;border-top:1px solid #0003}dt{font-weight:600}dd{margin:0}
 .dark dl div{border-color:var(--line)}
 .map{height:380px;margin-top:40px;background:var(--soil)}.map iframe{width:100%;height:100%;border:0;display:block}
-footer{border-top:1px solid var(--line);padding:32px var(--pad) 48px;color:var(--grey);font-size:15px;display:flex;flex-wrap:wrap;gap:10px 28px}
+footer{border-top:1px solid var(--line);padding:32px var(--pad) 48px;color:var(--grey);font-size:15px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.insta{color:var(--white)}@media(min-width:900px){.insta{order:1;margin-left:auto}}@media(max-width:899px){.insta{flex:0 0 100%;justify-content:center;margin-bottom:14px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#show">Skip to the show</a>
 <header class="bar" id="bar">
   <a class="name" href="#top">The Passion <span>of Shakespeare</span></a>
-  <nav aria-label="Sections"><a href="#show">The show</a><a href="#plays">Plays</a><a href="#company">Company</a><a href="#tickets">Tickets</a><a href="#find-us">Find us</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#show">Welcome</a><a href="#plays">Plays</a><a href="#company">Company</a><a href="#tickets">Tickets</a><a href="#find-us">Find us</a><a href="#contact">Contact</a></nav>
   <a class="login" href="/company">Cast login</a>
 </header>
 <main id="top">
@@ -156,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:32px var(--pad) 48px;color:var(-
     <div class="btns"><a class="btn main" href="mailto:chris@chriskelly.it">chris@chriskelly.it</a><a class="btn" href="https://wa.me/34603766507" target="_blank" rel="noopener">WhatsApp</a></div></div>
   </section>
 </main>
-<footer><span>The Passion of Shakespeare</span><span>Produced through Arms and Legs S.L.</span><a href="/company">Cast login</a></footer>
+<footer><a class="btn insta" href="https://www.instagram.com/passionofshakespeare/" target="_blank" rel="noopener">Follow us on Instagram</a><span>The Passion of Shakespeare</span><span>Produced through Arms and Legs S.L.</span><a href="/company">Cast login</a></footer>
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll(".bar nav a")),nav=document.querySelector(".bar nav"),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))}),cur=-2,t=0;
 function mark(){t=0;var line=document.getElementById("bar").offsetHeight+innerHeight*.3,i=-1;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=line)i=k});
