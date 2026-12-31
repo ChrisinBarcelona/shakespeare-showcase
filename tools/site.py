@@ -4,12 +4,13 @@
   python3 tools/site.py open    unlock vault/cast.enc into private/ (git ignores that folder)
   python3 tools/site.py build   turn private/ back into index.html and vault/*.enc
 
-Edit private/app.html (company site: cast, scenes, scripts) or private/public.html (audience page).
+Edit private/app.html (company site: cast, scenes, scripts), private/mise.html (Mise en scène logic,
+the cast login only) or private/public.html (audience page).
 Both logins come from the environment and are never written here:
   SS_CAST="username:password"  SS_THEATRE="username:password"
 Needs: pip install cryptography playwright
 """
-import os,sys,re,io,gzip,json,tarfile,random,html,urllib.parse
+import os,sys,re,io,gzip,json,base64,tarfile,random,html,urllib.parse
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -94,6 +95,10 @@ addEventListener("hashchange",go);document.addEventListener("click",function(e){
     return ('<!DOCTYPE html><html lang="en" data-theme="halcyon"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>The Passion of Shakespeare: for theatres</title>'
       +fonts+css+"</head>"+head+' class="wrap" id="view" tabindex="-1"></main>'+foot+"".join(f'<template id="t-{l}-{k}">{h}</template>' for l,k,_,h in pages)
       +"<script>var P="+json.dumps([[l,k,n] for l,k,n,_ in pages],ensure_ascii=False)+";"+js+"</script></body></html>")
+def mise(app):
+    """Puts private/mise.html inside the cast's copy, after the light theme is made so its own colours stay as drawn."""
+    assert app.count("<!--MISE-->")==1
+    return app.replace("<!--MISE-->",'<script type="text/plain" id="misesrc">'+base64.b64encode(open("private/mise.html","rb").read()).decode()+"</script>")
 def build():
     from playwright.sync_api import sync_playwright
     cast,th=login("SS_CAST"),login("SS_THEATRE"); app=open("private/app.html",encoding="utf8").read(); os.makedirs("vault",exist_ok=True)
@@ -101,7 +106,7 @@ def build():
         b=p.chromium.launch(); page=b.new_page(); page.route("**/*",lambda r:r.fulfill(body=app if r.request.resource_type=="document" else "",content_type="text/html") if r.request.url.startswith("https://build.local/") and r.request.resource_type=="document" else r.abort())
         page.goto("https://build.local/"); public(page.evaluate(GET))
         page.add_init_script("window.SS_THEATRE=1"); page.goto("https://build.local/#x"); page.reload(); t=theatre(page,app); b.close()
-    import mklight; seal("vault/cast.enc",mklight.add(app).encode(),cast); seal("vault/theatre.enc",t.encode(),th)
+    import mklight; seal("vault/cast.enc",mise(mklight.add(app)).encode(),cast); seal("vault/theatre.enc",t.encode(),th)
     buf=io.BytesIO()
     with tarfile.open(fileobj=buf,mode="w") as f: f.add("private")
     seal("vault/source.enc",buf.getvalue(),cast); print("Built index.html and vault/")

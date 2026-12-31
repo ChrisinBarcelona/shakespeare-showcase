@@ -14,7 +14,7 @@ The website for the show: [shakespeareshow.actor](https://shakespeareshow.actor)
 
 1. `git pull`, then set `SS_CAST` and `SS_THEATRE` (each `username:password`). Ask Chris for them. Never write them in this repo.
 2. `python3 tools/site.py open` puts the working files in `private/`, which git ignores.
-3. Edit `private/app.html` (cast, bios, scenes, scripts, pitch) or `private/public.html` (audience page).
+3. Edit `private/app.html` (cast, bios, scenes, scripts, pitch), `private/mise.html` (the Mise en scène logic page, cast login only) or `private/public.html` (audience page).
 4. `python3 tools/site.py build`, then commit and push.
 
 The audience page takes its cast, roles, photos, dates and prices from `private/app.html`, so a casting change is made once. Vacant parts never show to the public.
