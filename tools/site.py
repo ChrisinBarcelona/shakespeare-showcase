@@ -49,10 +49,10 @@ def slug(n):
     import unicodedata
     return re.sub(r"[^a-z0-9]+","-","".join(c for c in unicodedata.normalize("NFD",n.lower()) if not unicodedata.combining(c))).strip("-")
 def footlogo(t):
-    """Swaps the show's name in the audience page footer for the logo (logos/passion-of-shakespeare-white.svg)."""
+    """Swaps the show's name in the audience page footer for the logo (logos/passion-of-shakespeare.svg)."""
     name="<span>The Passion of Shakespeare</span>"; a,b=t.rsplit("<footer>",1); assert b.count(name)==1 and a.count("</style>")==1
     css="footer .logo{order:-1;width:min(100%,400px);height:auto;display:block}@media(max-width:899px){footer .logo{margin-bottom:18px}}\n"
-    return a.replace("</style>",css+"</style>")+"<footer>"+b.replace(name,'<img class="logo" src="/logos/passion-of-shakespeare-white.svg" width="2322" height="704" alt="The Passion of Shakespeare, a Chris Kelly Production" loading="lazy">')
+    return a.replace("</style>",css+"</style>")+"<footer>"+b.replace(name,'<img class="logo" src="/logos/passion-of-shakespeare.svg" width="2322" height="704" alt="The Passion of Shakespeare, a Chris Kelly Production" loading="lazy">')
 def public(d):
     g=artwork(); rnd=random.Random("company"); e=html.escape; motif,person=g["motif"],g["person"]
     garland=f'<svg class="garland" viewBox="440 0 200 700" preserveAspectRatio="xMidYMin meet" aria-hidden="true">{motif("all",540,0,700,"#D8432A",rnd)}</svg>'
